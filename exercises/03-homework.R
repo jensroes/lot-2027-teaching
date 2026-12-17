@@ -15,4 +15,3 @@ people <- read_csv("data/exposure.csv")
 
 # 4. Return to Rowena's recruitment question. Would "English-dominant"
 #    justify describing someone as monolingual? Use evidence from the file.
-# This exercise uses simulated practice data.

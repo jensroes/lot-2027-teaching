@@ -4,6 +4,12 @@
 /assets/*
 !/guides/
 /guides/*
+!/downloads/
+/downloads/*
+!/downloads/lot-2027-all.zip
+!/downloads/lot-2027-wednesday.zip
+!/downloads/lot-2027-thursday.zip
+!/downloads/lot-2027-friday.zip
 !/data/
 /data/*
 !/exercises/
@@ -37,6 +43,8 @@
 !/guides/04-thursday.Rmd
 !/05-friday.Rmd
 !/guides/05-friday.Rmd
+!/data/SOURCES.md
+!/data/GPL-3.txt
 !/data/bilingual.csv
 !/data/exposure.csv
 !/data/indonesian.csv

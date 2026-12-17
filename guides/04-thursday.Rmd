@@ -8,7 +8,13 @@ link-citations: true
 
 [Session slides](../04-thursday.html) &middot; [Wednesday's guide](03-wednesday.html) &middot; [Opening slide](../homework.html#4) &middot; [Homework slide](../homework.html#5) &middot; [Friday's guide](05-friday.html)
 
-All practice data are **simulated**. [Download the RStudio project](https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip), extract the ZIP and open `lot-2027.Rproj`.
+## Open the project
+
+If you already extracted the full project, reopen it and keep your previous work. Otherwise, download [Thursday only](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-thursday.zip) or [all three days](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-all.zip).
+
+1. **Extract the whole ZIP** before opening any files. On Windows, right-click the ZIP and choose **Extract All**. On a Mac, double-click the ZIP.
+2. Open the extracted folder and double-click `lot-2027.Rproj` to start RStudio. Keep `data/` and `exercises/` together inside the project folder.
+3. In RStudio’s **Files** pane, open `exercises/`. Create a new R script and save it here for today’s plots.
 
 ## Compare your tables
 
@@ -16,7 +22,7 @@ Compare yesterday's tables with a partner. Which denominator did you use? What h
 
 ## Build a plot in layers
 
-Open `lot-2027.Rproj`. Start a new R script in `exercises/`. Recall how Anscombe’s quartet [@anscombe1973] and the Datasaurus Dozen [@matejka2017] show different patterns despite similar summary statistics. Use the following code to see how much variation there is within an exposure category.
+Recall how Anscombe’s quartet [@anscombe1973] and the Datasaurus Dozen [@matejka2017] show different patterns despite similar summary statistics. Use the following code to see how much variation there is within an exposure category.
 
 ```{r exposure, fig.width=7, fig.height=4.1, fig.retina=2, fig.alt="Reported English and Chinese-family exposure for participants with both percentages, with an equal-exposure line.", echo=TRUE, message=FALSE}
 library(tidyverse)
@@ -43,7 +49,7 @@ There are 73 complete records. Mention the two missing records in your caption. 
 
 ## From people to trials
 
-Open [04-homework.R](../exercises/04-homework.R) and run through the creation of `matches`. @garcia2025 asked participants to match sentences to pictures before describing pictures. We simulate Indonesian matching trials based on the design of Experiment 3.
+Open [04-homework.R](../exercises/04-homework.R) and run through the creation of `matches`. @garcia2025 asked participants to match sentences to pictures before describing pictures. We use Indonesian matching trials from Experiment 3.
 
 Each row now represents a judgement. `participant` identifies the person and `item` identifies the stimulus. In an LR picture the agent is on the left and the patient on the right. RL reverses their positions. `rt_ms` measures response time in milliseconds.
 

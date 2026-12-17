@@ -2,7 +2,9 @@
 
 [Course website](https://jensroes.github.io/lot-2027-teaching/) · [Instructors](index.html#instructors) · [Rowena's publications](index.html#rowena) · [Jens's publications](index.html#jens) · [Joint research](index.html#together)
 
-[Download the student project](https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip). Extract the ZIP before opening `lot-2027.Rproj`. All four exercise files contain simulated observations. The examples illustrate statistical methods and should not be cited as research findings.
+[All three days](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-all.zip) · [Wednesday](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-wednesday.zip) · [Thursday](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-thursday.zip) · [Friday](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-friday.zip)
+
+Extract the entire ZIP. On Windows, right-click and choose **Extract All**. On a Mac, double-click the ZIP. Open `lot-2027.Rproj` inside the extracted folder, keeping the subfolders together. If you chose all three days, reopen that project each day to keep your work.
 
 ## Slides and session guides
 
@@ -34,7 +36,7 @@ Run each exercise from the project root. In guided exercises replace each
 
 ## What does a row represent?
 
-The four simulated CSVs in `data/` are included in the project.
+The full project contains four teaching extracts from research studies. Each daily project contains the two files used that day. See [data sources and reuse](data/SOURCES.md).
 
 | File in data/ | One row | Variables |
 | --- | --- | --- |
@@ -48,6 +50,6 @@ In the matching task, LR means the agent appears on the left and the patient on
 the right. RL reverses their positions. `correct` records whether the judgement
 was accurate. `rt_ms` includes long responses. Keep a record of any exclusions.
 
-The simulated trials use a design inspired by [Garcia et al. (2025)](https://doi.org/10.1080/23273798.2025.2558640).
+The matching trials come from [Garcia et al. (2025)](https://doi.org/10.1080/23273798.2025.2558640).
 We explore the picture counterbalancing in the matching phase. The paper's
 main priming question concerns the subsequent picture description.

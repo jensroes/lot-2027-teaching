@@ -2,7 +2,7 @@
 title: "Who meets our eligibility criteria?"
 subtitle: "Wednesday | Working with demographic data"
 author: "Jens Roeser and Rowena Garcia"
-date: "LOT Winter School 2027, Amsterdam · Simulated practice data"
+date: "LOT Winter School 2027, Amsterdam"
 output:
   ioslides_presentation:
     widescreen: true
@@ -47,13 +47,13 @@ Would you make the same decision using each column? Which measure is closer to w
 
 People who use several languages may read most often in one and speak most often in another.
 
-In our simulated recruitment sample we have a self-rating of English reading and responses to a vocabulary task. Both can vary among people recruited for a bilingual study.
+In our recruitment sample we have a self-rating of English reading and responses to a vocabulary task. Both can vary among people recruited for a bilingual study.
 
 > Today we will change a screening rule and see exactly whose data remain.
 
 ## Open the workshop project
 
-1. Open **lot-2027.Rproj** in RStudio.
+1. Extract the ZIP, then open **lot-2027.Rproj** in RStudio.
 2. Find **exercises/03-sample.R** and open it.
 3. Run the package line. Run each complete block as we reach it.
 
@@ -65,7 +65,7 @@ The project contains a folder for scripts and another for tidy data files.
 
 ## What is in the data folder?
 
-```{r files}
+```{r files, eval=FALSE}
 list.files("data", pattern = "[.]csv$")
 ```
 
@@ -73,9 +73,8 @@ list.files("data", pattern = "[.]csv$")
 | --- | --- |
 | bilingual.csv | One respondent in the recruitment example |
 | exposure.csv | One participant in the exposure example |
-| indonesian.csv and tagalog.csv | One matching trial |
 
-Participant codes belong to their own study. Keep the files separate.
+The full download also has Thursday’s and Friday’s trial files. Keep the samples separate.
 
 ## Read the first table
 
@@ -155,15 +154,24 @@ head(flagged, 4)
 
 A logical column lets us inspect both included and excluded respondents.
 
-## Read a pipeline from top to bottom
+## Optional | Recognising the pipe in the reading
 
-```{r pipe}
+We can inspect each step in our script.
+
+```{r steps, eval=FALSE}
+rated_high <- filter(people, reading_rating >= 9)
+count(rated_high, reading_rating)
+```
+
+The textbook writes the same calculation with a pipe.
+
+```{r pipe, eval=FALSE}
 people |>
   filter(reading_rating >= 9) |>
   count(reading_rating)
 ```
 
-The pipe passes the result of one step to the next function. Which rows reached `count()`?
+The pipe passes the filtered rows to `count()`. Both versions give the same counts.
 
 ## How is LexTALE measured?
 
@@ -179,13 +187,12 @@ Would this example meet a rule requiring a score **above** 0.70?
 
 ## Complete the rule | 5 minutes
 
-In `03-sample.R` replace the blank with a test for a score above 0.70. Run the entire assignment.
+In `03-sample.R` replace the blank with a test for a score above 0.70. Run the complete `mutate()` call.
 
 ```{r prompt, eval=FALSE}
-sample_rules <- people |>
-  select(participant, reading_rating, lextale) |>
-  mutate(high_rating = reading_rating >= 9,
-         high_score = ...)
+sample_rules <- mutate(people,
+                       high_rating = reading_rating >= 9,
+                       high_score = ...)
 ```
 
 > How many combinations of two logical decisions are possible?
@@ -193,10 +200,9 @@ sample_rules <- people |>
 ## Count the combinations
 
 ```{r rules}
-sample_rules <- people |>
-  select(participant, reading_rating, lextale) |>
-  mutate(high_rating = reading_rating >= 9,
-         high_score = lextale > 0.70)
+sample_rules <- mutate(people,
+                       high_rating = reading_rating >= 9,
+                       high_score = lextale > 0.70)
 count(sample_rules, high_rating, high_score)
 ```
 
@@ -258,7 +264,7 @@ Would this description establish how many respondents are bilingual? What else w
 
 ## A different sample for tonight
 
-Our Chinese-English example includes 75 simulated participants. The file describes percentage exposure to English, Chinese varieties and other languages.
+The Chinese-English lexical decision study included 75 participants. The file describes percentage exposure to English, Chinese varieties and other languages.
 
 ```{r exposure}
 exposure <- read_csv("data/exposure.csv")

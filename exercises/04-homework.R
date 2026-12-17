@@ -17,4 +17,3 @@ matches <- filter(trials, correct)
 # Inspect the longest trial. Keep it in the main plots. What might you
 # want to know about the testing circumstances before deciding to exclude it?
 # What does the second plot show that the first conceals?
-# This exercise uses simulated practice data.

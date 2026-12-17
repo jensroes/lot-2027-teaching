@@ -3,10 +3,10 @@ library(tidyverse)
 library(lme4)
 
 trials <- read_csv("data/indonesian.csv")
-d <- trials |>
-  filter(correct) |>
-  mutate(direction = factor(direction, levels = c("LR", "RL")),
-         log_rt = log(rt_ms))
+matches <- filter(trials, correct)
+d <- mutate(matches,
+            direction = factor(direction, levels = c("LR", "RL")),
+            log_rt = log(rt_ms))
 
 # 1. Return to Thursday's plots. Why are 988 observations not 988 people?
 summarise(d, trials = n(), people = n_distinct(participant), items = n_distinct(item))
@@ -42,4 +42,3 @@ VarCorr(crossed)
 # Does this model allow the direction effect to differ between participants?
 # Revisit Rowena's recruitment question. Whose behaviour can we describe?
 # What would we need to know before extending this claim to other speakers?
-# This exercise uses simulated practice data.

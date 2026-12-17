@@ -1555,18 +1555,32 @@ font-size: 0.95em;
 
 
 <p><a href="../05-friday.html">Session slides</a> · <a href="04-thursday.html">Thursday’s guide</a> · <a href="../homework.html#6">Opening slide</a> · <a href="../homework.html#7">Independent exercise slide</a> · <a href="../homework.html#8">Reading slide</a></p>
-<p>All practice data are <strong>simulated</strong>. <a href="https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip">Download
-the RStudio project</a>, extract the ZIP and open
-<code>lot-2027.Rproj</code>.</p>
+<div id="open-the-project" class="section level2">
+<h2>Open the project</h2>
+<p>If you already extracted the full project, reopen it and keep your
+previous work. Otherwise, download <a href="https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-friday.zip">Friday
+only</a> or <a href="https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-all.zip">all
+three days</a>.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Extract the whole ZIP</strong> before opening any files. On
+Windows, right-click the ZIP and choose <strong>Extract All</strong>. On
+a Mac, double-click the ZIP.</li>
+<li>Open the extracted folder and double-click
+<code>lot-2027.Rproj</code> to start RStudio. Keep <code>data/</code>
+and <code>exercises/</code> together inside the project folder.</li>
+<li>In RStudio’s <strong>Files</strong> pane, open
+<code>exercises/</code>. Start with <code>05-guided.R</code>.</li>
+</ol>
+</div>
 <div id="start-with-your-figures" class="section level2">
 <h2>Start with your figures</h2>
 <p>Compare yesterday’s figures. Find two participants with different
 typical response times. Could a particularly slow participant contribute
 more trials than someone else? What happens if the same picture is
 difficult for several people?</p>
-<p>Open <code>lot-2027.Rproj</code> and <a href="../exercises/05-guided.R">05-guided.R</a>. Work through the script
-with Jens. There are three blanks. Complete them one at a time before
-running the corresponding block.</p>
+<p>Work through <a href="../exercises/05-guided.R">05-guided.R</a> with
+Jens. There are three blanks. Complete them one at a time before running
+the corresponding block.</p>
 </div>
 <div id="count-the-observations" class="section level2">
 <h2>Count the observations</h2>
@@ -1647,7 +1661,7 @@ Check the fitted model
 </summary>
 <p>The extra term is <code>(1 | item)</code>. Look for two grouping
 factors in <code>VarCorr(crossed)</code>. The participant and item
-standard deviations should be about 0.31 and 0.05 on the log scale. The
+standard deviations should be about 0.33 and 0.07 on the log scale. The
 residual describes variation left at the trial level.</p>
 </details>
 </div>
@@ -1667,8 +1681,7 @@ sample?</p>
 <div id="optional-independent-practice" class="section level2">
 <h2>Optional independent practice</h2>
 <p>Open <a href="../exercises/05-independent.R">05-independent.R</a>
-after class. Use the simulated Tagalog trials inspired by Experiment 1
-of <span class="citation">Garcia et al. (<a href="#ref-garcia2025">2025</a>)</span>. Keep this experiment separate
+after class. Use the Tagalog matching trials from Experiment 1 of <span class="citation">Garcia et al. (<a href="#ref-garcia2025">2025</a>)</span>. Keep this experiment separate
 from the Indonesian example.</p>
 <ol style="list-style-type: decimal">
 <li>Select correct trials and prepare log RT with LR as the reference

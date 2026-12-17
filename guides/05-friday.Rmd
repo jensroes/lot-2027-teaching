@@ -8,13 +8,19 @@ link-citations: true
 
 [Session slides](../05-friday.html) &middot; [Thursday's guide](04-thursday.html) &middot; [Opening slide](../homework.html#6) &middot; [Independent exercise slide](../homework.html#7) &middot; [Reading slide](../homework.html#8)
 
-All practice data are **simulated**. [Download the RStudio project](https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip), extract the ZIP and open `lot-2027.Rproj`.
+## Open the project
+
+If you already extracted the full project, reopen it and keep your previous work. Otherwise, download [Friday only](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-friday.zip) or [all three days](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-all.zip).
+
+1. **Extract the whole ZIP** before opening any files. On Windows, right-click the ZIP and choose **Extract All**. On a Mac, double-click the ZIP.
+2. Open the extracted folder and double-click `lot-2027.Rproj` to start RStudio. Keep `data/` and `exercises/` together inside the project folder.
+3. In RStudio’s **Files** pane, open `exercises/`. Start with `05-guided.R`.
 
 ## Start with your figures
 
 Compare yesterday's figures. Find two participants with different typical response times. Could a particularly slow participant contribute more trials than someone else? What happens if the same picture is difficult for several people?
 
-Open `lot-2027.Rproj` and [05-guided.R](../exercises/05-guided.R). Work through the script with Jens. There are three blanks. Complete them one at a time before running the corresponding block.
+Work through [05-guided.R](../exercises/05-guided.R) with Jens. There are three blanks. Complete them one at a time before running the corresponding block.
 
 ## Count the observations
 
@@ -59,7 +65,7 @@ Look at the counts for `item`. Each person judges multiple pictures and each pic
 <details>
 <summary>Check the fitted model</summary>
 
-The extra term is `(1 | item)`. Look for two grouping factors in `VarCorr(crossed)`. The participant and item standard deviations should be about 0.31 and 0.05 on the log scale. The residual describes variation left at the trial level.
+The extra term is `(1 | item)`. Look for two grouping factors in `VarCorr(crossed)`. The participant and item standard deviations should be about 0.33 and 0.07 on the log scale. The residual describes variation left at the trial level.
 
 </details>
 
@@ -71,7 +77,7 @@ Return to Rowena's question about access to online studies. Write one sentence a
 
 ## Optional independent practice
 
-Open [05-independent.R](../exercises/05-independent.R) after class. Use the simulated Tagalog trials inspired by Experiment 1 of @garcia2025. Keep this experiment separate from the Indonesian example.
+Open [05-independent.R](../exercises/05-independent.R) after class. Use the Tagalog matching trials from Experiment 1 of @garcia2025. Keep this experiment separate from the Indonesian example.
 
 1. Select correct trials and prepare log RT with LR as the reference for direction.
 2. Count trials, participants and items. Plot participant means or paired means by direction.

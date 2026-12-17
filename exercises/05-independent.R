@@ -22,4 +22,3 @@ trials <- read_csv("data/tagalog.csv")
 #    two experiments directly cannot isolate the effect of language.
 
 # Self-check after fitting: 629 correct trials, 59 people, 24 items.
-# This exercise uses simulated practice data.

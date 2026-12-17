@@ -8,27 +8,33 @@ link-citations: true
 
 [Session slides](../03-wednesday.html) &middot; [Opening slide](../homework.html#2) &middot; [Homework slide](../homework.html#3) &middot; [Thursday's guide](04-thursday.html)
 
-All practice data are **simulated**. [Download the RStudio project](https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip), extract the ZIP and open `lot-2027.Rproj`.
-
 ## Before the practical
 
 Before the school, install [R](https://cran.r-project.org/) and [RStudio](https://posit.co/download/rstudio-desktop/), complete [BasicBasics 1-3](https://rladiessydney.org/courses/01-basicbasics-0) [@basicbasics] and run `install.packages(c("tidyverse", "lme4"))` once. Check that `library(tidyverse)` and `library(lme4)` both load.
 
-For Wednesday, read [Data transformation](https://r4ds.hadley.nz/data-transform), Chapter 3 of *R for Data Science* [@wickham2023]. Focus on selecting columns, filtering rows and summarising groups. Bring your notes on Rowena's vignette. Pick one background variable and consider how you would represent it in a data frame. Would you use it to describe respondents or to decide who enters the analysis?
+For Wednesday, read [Data transformation](https://r4ds.hadley.nz/data-transform), Chapter 3 of *R for Data Science* [@wickham2023]. Focus on selecting columns, filtering rows and summarising groups. You can skim the section on pipes. We will save each step in a named object. Bring your notes on Rowena's vignette. Pick one background variable and consider how you would represent it in a data frame. Would you use it to describe respondents or to decide who enters the analysis?
+
+## Open the project
+
+If you already extracted the full project, reopen it and keep your previous work. Otherwise, download [Wednesday only](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-wednesday.zip) or [all three days](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-all.zip).
+
+1. **Extract the whole ZIP** before opening any files. On Windows, right-click the ZIP and choose **Extract All**. On a Mac, double-click the ZIP.
+2. Open the extracted folder and double-click `lot-2027.Rproj` to start RStudio. Keep `data/` and `exercises/` together inside the project folder.
+3. In RStudio’s **Files** pane, open `exercises/`. Start with `03-sample.R`.
 
 ## Where to work
 
-Open `lot-2027.Rproj` in RStudio. Keep this guide open in your browser. Work in the scripts inside `exercises/`. Run one line or a complete block at a time. The project keeps the paths to `data/` the same for everyone.
+Keep this guide open in your browser. Run one line or a complete block at a time. Click the name of a data frame in RStudio’s Environment pane to inspect it.
 
 | Open in RStudio | What you will do |
 | --- | --- |
 | [03-sample.R](../exercises/03-sample.R) | Compare two eligibility rules in the recruitment example. |
-| [03-homework.R](../exercises/03-homework.R) | Reconsider an exposure classification in the exposure example. |
+| [03-homework.R](../exercises/03-homework.R) | Compare two definitions of balanced language exposure. |
 
 <details>
 <summary>R cannot find the data file</summary>
 
-Run `list.files("data")`. You should see four CSV files. If you cannot see them, reopen the project file in the folder containing both `data/` and `exercises/`. Run the package and import lines again.
+Run `list.files("data")`. Look for `bilingual.csv` and `exposure.csv`. The full project also includes `indonesian.csv` and `tagalog.csv`. If the files are missing, reopen the project file in the folder containing both `data/` and `exercises/`. Run the package and import lines again.
 
 </details>
 
@@ -61,7 +67,7 @@ These thresholds are examples for this exercise. What would you need to justify 
 
 ## Homework for Thursday
 
-Open `03-homework.R` and run the import again. The object `people` now describes **a different sample** of 75 simulated participants in a Chinese-English lexical decision task.
+Open `03-homework.R` and run the import again. The object `people` now describes **a different sample** of 75 participants in a Chinese-English lexical decision task.
 
 1. Count `exposure_dominance` categories. Calculate percentages using all 75 people. Keep the unclassified records in your table.
 2. The original balanced category allows a gap of at most 10 percentage points between English and Chinese-family exposure. Create a second indicator for a gap of at most 5 points. Keep missing values as `NA`.

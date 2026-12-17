@@ -1556,9 +1556,6 @@ criteria?</h1>
 
 
 <p><a href="../03-wednesday.html">Session slides</a> · <a href="../homework.html#2">Opening slide</a> · <a href="../homework.html#3">Homework slide</a> · <a href="04-thursday.html">Thursday’s guide</a></p>
-<p>All practice data are <strong>simulated</strong>. <a href="https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip">Download
-the RStudio project</a>, extract the ZIP and open
-<code>lot-2027.Rproj</code>.</p>
 <div id="before-the-practical" class="section level2">
 <h2>Before the practical</h2>
 <p>Before the school, install <a href="https://cran.r-project.org/">R</a> and <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>, complete
@@ -1570,17 +1567,34 @@ Sydney, n.d.</a>)</span> and run
 load.</p>
 <p>For Wednesday, read <a href="https://r4ds.hadley.nz/data-transform">Data transformation</a>,
 Chapter 3 of <em>R for Data Science</em> <span class="citation">(<a href="#ref-wickham2023">Wickham et al., 2023</a>)</span>. Focus on
-selecting columns, filtering rows and summarising groups. Bring your
-notes on Rowena’s vignette. Pick one background variable and consider
-how you would represent it in a data frame. Would you use it to describe
-respondents or to decide who enters the analysis?</p>
+selecting columns, filtering rows and summarising groups. You can skim
+the section on pipes. We will save each step in a named object. Bring
+your notes on Rowena’s vignette. Pick one background variable and
+consider how you would represent it in a data frame. Would you use it to
+describe respondents or to decide who enters the analysis?</p>
+</div>
+<div id="open-the-project" class="section level2">
+<h2>Open the project</h2>
+<p>If you already extracted the full project, reopen it and keep your
+previous work. Otherwise, download <a href="https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-wednesday.zip">Wednesday
+only</a> or <a href="https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-all.zip">all
+three days</a>.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Extract the whole ZIP</strong> before opening any files. On
+Windows, right-click the ZIP and choose <strong>Extract All</strong>. On
+a Mac, double-click the ZIP.</li>
+<li>Open the extracted folder and double-click
+<code>lot-2027.Rproj</code> to start RStudio. Keep <code>data/</code>
+and <code>exercises/</code> together inside the project folder.</li>
+<li>In RStudio’s <strong>Files</strong> pane, open
+<code>exercises/</code>. Start with <code>03-sample.R</code>.</li>
+</ol>
 </div>
 <div id="where-to-work" class="section level2">
 <h2>Where to work</h2>
-<p>Open <code>lot-2027.Rproj</code> in RStudio. Keep this guide open in
-your browser. Work in the scripts inside <code>exercises/</code>. Run
-one line or a complete block at a time. The project keeps the paths to
-<code>data/</code> the same for everyone.</p>
+<p>Keep this guide open in your browser. Run one line or a complete
+block at a time. Click the name of a data frame in RStudio’s Environment
+pane to inspect it.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -1599,7 +1613,7 @@ one line or a complete block at a time. The project keeps the paths to
 </tr>
 <tr class="even">
 <td><a href="../exercises/03-homework.R">03-homework.R</a></td>
-<td>Reconsider an exposure classification in the exposure example.</td>
+<td>Compare two definitions of balanced language exposure.</td>
 </tr>
 </tbody>
 </table>
@@ -1607,10 +1621,12 @@ one line or a complete block at a time. The project keeps the paths to
 <summary>
 R cannot find the data file
 </summary>
-<p>Run <code>list.files(&quot;data&quot;)</code>. You should see four CSV files.
-If you cannot see them, reopen the project file in the folder containing
-both <code>data/</code> and <code>exercises/</code>. Run the package and
-import lines again.</p>
+<p>Run <code>list.files(&quot;data&quot;)</code>. Look for
+<code>bilingual.csv</code> and <code>exposure.csv</code>. The full
+project also includes <code>indonesian.csv</code> and
+<code>tagalog.csv</code>. If the files are missing, reopen the project
+file in the folder containing both <code>data/</code> and
+<code>exercises/</code>. Run the package and import lines again.</p>
 </details>
 </div>
 <div id="inspect-the-respondents" class="section level2">
@@ -1679,8 +1695,7 @@ to justify using either threshold in your study?</p>
 <h2>Homework for Thursday</h2>
 <p>Open <code>03-homework.R</code> and run the import again. The object
 <code>people</code> now describes <strong>a different sample</strong> of
-75 simulated participants in a Chinese-English lexical decision
-task.</p>
+75 participants in a Chinese-English lexical decision task.</p>
 <ol style="list-style-type: decimal">
 <li>Count <code>exposure_dominance</code> categories. Calculate
 percentages using all 75 people. Keep the unclassified records in your

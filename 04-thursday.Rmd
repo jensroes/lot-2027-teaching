@@ -2,7 +2,7 @@
 title: "What do the averages conceal?"
 subtitle: "Thursday | Visualising exposure and response times"
 author: "Jens Roeser and Rowena Garcia"
-date: "LOT Winter School 2027, Amsterdam · Simulated practice data"
+date: "LOT Winter School 2027, Amsterdam"
 output:
   ioslides_presentation:
     widescreen: true
@@ -37,9 +37,10 @@ Which people changed category when you tightened the balance rule?
 ```{r exposure}
 library(tidyverse)
 exposure <- read_csv("data/exposure.csv")
-exposure |>
-  mutate(balanced_5 = abs(english_pct - chinese_family_pct) <= 5) |>
-  count(exposure_dominance, balanced_5)
+profiles <- mutate(exposure,
+                   gap = abs(english_pct - chinese_family_pct))
+profiles <- mutate(profiles, balanced_5 = gap <= 5)
+count(profiles, exposure_dominance, balanced_5)
 ```
 
 A narrower rule changes one person's classification. What else might we miss in the table?
@@ -168,7 +169,7 @@ After the break we move from one row per participant to several judgements from 
 2. Decide whether a picture matches the sentence.
 3. Describe another picture.
 
-We simulate the **matching phase** of a [priming experiment](https://doi.org/10.1080/23273798.2025.2558640). Which step produces the response times we analyse?
+We analyse the **matching phase** of a [priming experiment](https://doi.org/10.1080/23273798.2025.2558640). Which step produces the response times we analyse?
 
 ## Which way does the action go?
 
@@ -186,7 +187,7 @@ trials <- read_csv("data/indonesian.csv")
 head(trials, 4)
 ```
 
-These simulated trials follow the Indonesian-prime example in Experiment 3. Each row records one picture judgement. How many people appear in these four rows?
+These are Indonesian-prime trials from Experiment 3. Each row records one picture judgement. How many people appear in these four rows?
 
 ## Count the people behind the trials
 
@@ -201,8 +202,8 @@ What changed after we selected correct judgements?
 ## Who contributes more observations?
 
 ```{r weights, fig.height=3.2}
-count(matches, participant) |>
-  ggplot(aes(n)) +
+trial_counts <- count(matches, participant)
+ggplot(trial_counts, aes(n)) +
   geom_bar(fill = "#0868ac") +
   labs(x = "Correct trials per person", y = "Participants")
 ```
@@ -247,9 +248,8 @@ compare <- bind_rows(
   mutate(matches, view = "All correct trials"),
   mutate(slice_min(matches, rt_ms, n = nrow(matches)-1),
          view = "Without longest trial"))
-compare |>
-  summarise(mean_ms = round(mean(rt_ms)), .by = c(view,direction)) |>
-  pivot_wider(names_from = direction, values_from = mean_ms)
+means <- summarise(compare, mean_ms = round(mean(rt_ms)), .by = c(view, direction))
+pivot_wider(means, names_from = direction, values_from = mean_ms)
 ```
 
 The ordering of the means changes. This is a sensitivity check. It cannot tell us whether the observation is invalid or the sample is biased.
