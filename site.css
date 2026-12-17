@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+:root {
+  --wine: #601b37;
+  --berry: #93284c;
+  --ink: #291e28;
+  --muted: #675c64;
+  --line: #ded6dc;
+  --rail: 268px;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: white;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+a { color: var(--berry); text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #da8822; outline-offset: 3px; }
+svg { width: 18px; height: 18px; vertical-align: middle; flex: none; }
+.skip { position: fixed; top: -8em; background: white; padding: 12px; z-index: 5; }
+.skip:focus { top: 0; }
+aside {
+  background: var(--wine);
+  color: #fff;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 38px 20px 24px;
+}
+aside a { color: inherit; text-decoration: none; display: flex; gap: 12px; align-items: center; }
+.brand { font: bold 40px Georgia, serif; margin: 0 10px 46px; }
+.brand span { font: 550 14px/1.45 system-ui, sans-serif; border-left: 1px solid #be879b; padding-left: 12px; }
+nav a, .assignment { padding: 11px 14px; border-radius: 5px; font-weight: 550; }
+nav a:hover, .assignment:hover { background: #762746; }
+nav a[aria-current] { background: #fce9e4; color: var(--wine); }
+.subnav { margin: 6px 0 30px 23px; padding-left: 6px; border-left: 1px solid #b57890; }
+.subnav a { font-size: 15px; font-weight: 400; padding: 8px 13px; }
+.assignment { margin-top: auto; border: 1px solid #b57890; }
+main { margin-left: var(--rail); }
+.wrap { max-width: 1160px; padding-inline: 5%; margin: auto; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+h1, h2, h3 { line-height: 1.16; }
+h1 { font: 600 46px/1.12 Georgia, serif; margin: 9px 0; }
+h2 { font-size: 24px; margin-bottom: 18px; }
+h3 { font: bold 24px/1.2 Georgia, serif; }
+.intro { padding-block: 42px; font-size: 19px; color: var(--wine); }
+.location { font-size: 14px; font-weight: 650; color: var(--berry); }
+#sessions { padding-bottom: 38px; }
+ul, ol { padding: 0; list-style: none; }
+li { display: grid; align-items: baseline; gap: 20px; border-top: 1px solid var(--line); }
+.sessions li { grid-template-columns: 110px 1fr auto auto; align-items: center; padding: 16px 0; }
+.sessions li:last-child { border-bottom: 1px solid var(--line); }
+.sessions a, .bio-links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
+li span, .citation { color: var(--muted); }
+#instructors { background: #faf3f2; padding-block: 32px 38px; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; }
+article { display: grid; gap: 14px; grid-template-rows: auto auto 1fr auto; }
+article > div { display: contents; }
+.download { padding-top: 18px; }
+.download a { font-weight: 600; }
+article h3 { align-self: end; }
+.role { color: #684457; font-size: 15px; }
+article p:not(.role), .bio-links { grid-column: 1 / -1; }
+.bio-links { display: flex; gap: 22px; flex-wrap: wrap; align-self: end; }
+#publications { padding-block: 40px; }
+#publications h3 { color: var(--wine); padding: 18px 0 12px; }
+.papers li { grid-template-columns: 60px minmax(0, 815px); padding-block: 18px; }
+.papers span { font-weight: 650; }
+.papers h4 { font-size: 18px; line-height: 1.4; }
+.citation { font-size: 15px; margin-block: 7px; }
+@media (max-width: 1110px) {
+  :root { --rail: 234px; }
+  aside { padding-inline: 12px; }
+  .people { gap: 24px; }
+  .sessions li { gap: 10px; grid-template-columns: 100px 1fr auto auto; }
+  h1 { font-size: 38px; }
+}
+@media (max-width: 940px) {
+  .people { grid-template-columns: 1fr; }
+  .sessions li { grid-template-columns: auto 1fr; gap: 6px 18px; }
+  .sessions span, .sessions strong { grid-column: 1 / -1; }
+}
+@media (max-width: 780px) {
+  aside { position: static; width: 100%; padding: 18px 4% 10px; }
+  main { margin: 0; }
+  .brand { font-size: 34px; margin: 0 0 12px; }
+  nav { display: flex; flex-wrap: wrap; }
+  nav a, .assignment { padding: 6px 9px; font-size: 14px; gap: 5px; }
+  .assignment { align-self: start; border: none; }
+  .subnav { display: none; }
+  .intro { padding-block: 26px; font-size: 17px; }
+  h1 { font-size: 31px; }
+  .papers li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 380px) {
+  h1 { font-size: 25px; }
+  nav, .bio-links { gap: 8px; }
+  nav a { padding: 5px; }
+}

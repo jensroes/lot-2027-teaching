@@ -1,0 +1,100 @@
+---
+title: "Friday | Modelling repeated responses"
+author: "Jens Roeser and Rowena Garcia"
+bibliography: references.bib
+csl: apa.csl
+link-citations: true
+---
+
+[Session slides](../05-friday.html) &middot; [Thursday's guide](04-thursday.html) &middot; [Opening slide](../homework.html#6) &middot; [Independent exercise slide](../homework.html#7) &middot; [Reading slide](../homework.html#8)
+
+All practice data are **simulated**. [Download the RStudio project](https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip), extract the ZIP and open `lot-2027.Rproj`.
+
+## Start with your figures
+
+Compare yesterday's figures. Find two participants with different typical response times. Could a particularly slow participant contribute more trials than someone else? What happens if the same picture is difficult for several people?
+
+Open `lot-2027.Rproj` and [05-guided.R](../exercises/05-guided.R). Work through the script with Jens. There are three blanks. Complete them one at a time before running the corresponding block.
+
+## Count the observations
+
+Run the first block through the histogram. The model uses the natural logarithm of each correct response time in milliseconds. Taking logs compresses the long upper tail. A long observation still contributes to the analysis.
+
+| Quantity | Check |
+| --- | ---: |
+| Correct trials | 988 |
+| Participants | 88 |
+| Items | 24 |
+
+The histogram shows one mean log RT per participant. The vertical line marks the mean across all correct trials. How do unequal trial counts affect the weighting?
+
+## Complete the model together
+
+### 1. Compare directions
+
+Run the intercept-only model. What single value does it predict? Fill the first blank with the variable that distinguishes the two picture arrangements. Compare `coef(overall)` and `coef(pooled)`. Predict the fitted log RT for each direction.
+
+<details>
+<summary>Hint for the reference level</summary>
+
+The script sets LR first in the levels of `direction`. The intercept in the second model estimates mean log RT for LR. Add the `directionRL` coefficient to obtain the fitted value for RL. The rows still share participants and items.
+
+</details>
+
+### 2. Allow different participant baselines
+
+Which column tells R that two observations came from the same person? Supply it after the vertical bar in the second blank. Run `fixef(people)` and `VarCorr(people)`. Locate the overall direction estimate and the standard deviation of the participant intercepts.
+
+<details>
+<summary>Hint for the grouping term</summary>
+
+Use `(1 | participant)`. The 1 allows each participant's baseline to vary around the common intercept. This model estimates a shared effect of direction.
+
+</details>
+
+### 3. Account for shared items
+
+Look at the counts for `item`. Each person judges multiple pictures and each picture appears for multiple people. Complete the third blank with a second random intercept term for items. Keep the participant term.
+
+<details>
+<summary>Check the fitted model</summary>
+
+The extra term is `(1 | item)`. Look for two grouping factors in `VarCorr(crossed)`. The participant and item standard deviations should be about 0.31 and 0.05 on the log scale. The residual describes variation left at the trial level.
+
+</details>
+
+## Interpret the result
+
+Use the last calculation in the script to express the RL versus LR estimate as a percentage change in predicted geometric mean RT. Which direction has the larger fitted value? A point estimate alone cannot establish that two conditions are equivalent.
+
+Return to Rowena's question about access to online studies. Write one sentence about the people who participated and another about a population you would need to recruit before extending that claim. How much can variation in response speed tell you about the diversity of a sample?
+
+## Optional independent practice
+
+Open [05-independent.R](../exercises/05-independent.R) after class. Use the simulated Tagalog trials inspired by Experiment 1 of @garcia2025. Keep this experiment separate from the Indonesian example.
+
+1. Select correct trials and prepare log RT with LR as the reference for direction.
+2. Count trials, participants and items. Plot participant means or paired means by direction.
+3. Fit a model with direction and random intercepts for both participants and items.
+4. Interpret the baseline, the direction estimate and one random-effect standard deviation. State the units.
+5. Explain why a difference between these two experiments could have more than one explanation.
+
+<details>
+<summary>Check your work before finishing</summary>
+
+Look for 629 correct trials, 59 participants and 24 items. Check that the fixed-effect output includes `directionRL` and that both grouping factors appear in the random-effect output. Reopen your script in a fresh R session and run it from the top.
+
+</details>
+
+> Keep your runnable script, one figure and a short interpretation. There is no submission.
+
+## Further reading
+
+- In [Part 2](https://arxiv.org/pdf/1308.5499#page=22), @winter2013 continues the mixed-effects walkthrough in R.
+- In [Chapter 9](https://github.com/mark-andrews/ddsr/releases/download/v22.7.31/chapter_09_linear.pdf), @andrews2021 develops the normal linear model.
+- For a discussion of inference, power and errors, read the [article on statistical methods for linguistic research](https://arxiv.org/abs/1601.01126) [@vasishth2016].
+
+## References
+
+::: {#refs}
+:::

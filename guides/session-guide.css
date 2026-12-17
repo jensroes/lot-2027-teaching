@@ -1,0 +1,40 @@
+body {
+  color: #24323a;
+  font-size: 17px;
+  line-height: 1.55;
+}
+h1, h2, h3, .tocify-item, th { font-weight: 400; }
+h1, h2 { color: #084081; }
+h2 { margin-top: 1.4em; font-size: 27px; }
+h3 { margin-top: 1.2em; font-size: 22px; }
+a, summary { color: #0868ac; }
+summary { cursor: pointer; display: list-item; }
+details, blockquote {
+  padding: 10px 16px;
+  margin: 1em 0;
+  border-left: 4px solid #0868ac;
+  background: #e7f1f8;
+}
+details[open] summary { margin-bottom: 0.6em; }
+details > :last-child, blockquote > :last-child { margin-bottom: 0; }
+li { margin-bottom: 0.35em; }
+.tocify-item { margin: 0; }
+code { overflow-wrap: anywhere; }
+body { padding-bottom: 3em; }
+@media print {
+  #TOC { display: none; }
+  .toc-content { width: 100%; }
+  h2, h3 { break-after: avoid; }
+}
+/* APA 7 reference lists. Allow long DOI links to wrap on narrow screens. */
+#refs {
+  margin-left: 0;
+  text-indent: 0;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+#refs .csl-entry {
+  margin: 0 0 0 0.5in;
+  text-indent: -0.5in;
+  break-inside: avoid;
+}

@@ -1,0 +1,356 @@
+---
+title: "Modelling repeated responses"
+subtitle: "Friday | From picture judgements to mixed effects"
+author: "Jens Roeser and Rowena Garcia"
+date: "LOT Winter School 2027, Amsterdam · Simulated practice data"
+output:
+  ioslides_presentation:
+    widescreen: true
+    incremental: false
+    self_contained: true
+    css: [slides.css, presentation.css]
+    includes:
+      after_body: slide-navigation.html
+    highlight: pygments
+---
+
+```{r setup, include=FALSE}
+Sys.setenv(TZ = "Europe/Amsterdam")
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, comment = NA,
+                      fig.width = 10, fig.height = 4, fig.retina = 2,
+                      out.width = "88%", fig.align = "center")
+options(readr.show_col_types = FALSE, width = 75)
+```
+
+## Put your two plots side by side
+
+Compare your figures with a partner. Pick two participants whose responses differ.
+
+- What changes when we can see people as well as means?
+- Which observations in your plot came from the same person?
+- Which observations might share an item?
+
+[Friday's guide](guides/05-friday.html) &middot; 5 minutes
+
+## What is the comparison?
+
+| Direction | On the left | On the right |
+| --- | --- | --- |
+| LR → | Person pushing | Person being pushed |
+| RL ← | Person being pushed | Person pushing |
+
+In both pictures the same person pushes the other. Only their positions change. Which column in our data records this?
+
+## Two summaries of the same trials
+
+```{r recap, echo=FALSE}
+library(tidyverse)
+library(lme4)
+theme_set(theme_minimal(base_size = 17))
+trials <- read_csv("data/indonesian.csv")
+matches <- filter(trials, correct)
+person_means <- summarise(matches, mean_rt = mean(rt_ms), .by = c(participant, direction))
+plot_data <- bind_rows(
+  mutate(person_means, view = "Each person"),
+  summarise(matches, mean_rt = mean(rt_ms), .by = direction) |>
+    mutate(view = "All trials", participant = "All"))
+ggplot(plot_data, aes(direction, mean_rt, group = participant)) +
+  geom_line(alpha = .42, colour = "#0868ac") +
+  geom_point(colour = "#084081", size = 2) +
+  facet_wrap(~view) + labs(x = "Picture direction", y = "Mean response time (ms)")
+```
+
+In which panel does a single slow trial have the most visible effect?
+
+## Open 05-guided.R
+
+Run the first block. Complete the three blanks as we reach them.
+
+```{r prepare}
+library(tidyverse)
+library(lme4)
+trials <- read_csv("data/indonesian.csv")
+d <- trials |>
+  filter(correct) |>
+  mutate(direction = factor(direction, levels = c("LR", "RL")),
+         log_rt = log(rt_ms))
+```
+
+The order of the levels makes LR our reference direction.
+
+## How many independent observations?
+
+```{r totals}
+summarise(d, trials = n(),
+          people = n_distinct(participant),
+          items = n_distinct(item))
+```
+
+There are 988 correct judgements. What could make two judgements by one participant more similar than two judgements by different people?
+
+## Why change scale?
+
+```{r skew, echo=FALSE}
+d |>
+  transmute(`1. Milliseconds` = rt_ms, `2. Natural log of milliseconds` = log_rt) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(value)) +
+  geom_histogram(bins = 40, fill = "#0868ac", colour = "white") +
+  facet_wrap(~name, scales = "free") + labs(x = NULL, y = "Trials")
+```
+
+The same observations appear twice. Taking logs compresses long times and changes the comparison we estimate.
+
+## A difference on the log scale
+
+A change from 1,000 to 1,100 ms and a change from 2,000 to 2,200 ms both amount to **10%**.
+
+```{r log}
+log(1100) - log(1000)
+log(2200) - log(2000)
+```
+
+On this scale a common difference represents a common ratio on the original scale.
+
+## Look at participant baselines
+
+```{r baselines, echo=FALSE}
+by_person <- summarise(d, average = mean(log_rt), .by = participant)
+ggplot(by_person, aes(average)) +
+  geom_histogram(bins = 15, fill = "#0868ac", colour = "white") +
+  geom_vline(xintercept = mean(d$log_rt), colour = "#be492b", linewidth = 1.2) +
+  labs(x = "Participant mean log RT", y = "Participants")
+```
+
+The line marks the overall trial mean. Why might it differ from the mean of the 88 participant means?
+
+## Start with one fitted value
+
+```{r overall}
+overall <- lm(log_rt ~ 1, data = d)
+coef(overall)
+mean(d$log_rt)
+```
+
+The intercept-only model predicts one value for every row.
+
+> What difference are we asking the model to estimate next?
+
+## Read a model formula
+
+| Part | Meaning in our study |
+| --- | --- |
+| `log_rt` | Outcome for one correct judgement |
+| `~` | Model the outcome using the terms on the right |
+| `1` | Include an intercept |
+| `direction` | Estimate the difference between RL and LR |
+
+An intercept is included by default. For now we use the model to describe the observed means.
+
+## Guided step 1 | Add a predictor
+
+Complete the first blank in **05-guided.R**.
+
+```{r prompt1, eval=FALSE}
+pooled <- lm(log_rt ~ ..., data = d)
+coef(pooled)
+```
+
+1. Which variable codes picture arrangement?
+2. Which condition will the intercept describe?
+3. If RL responses are slower on the log scale, what sign would you expect?
+
+## Read the coefficients
+
+```{r pooled}
+pooled <- lm(log_rt ~ direction, data = d)
+coef(pooled)
+```
+
+**Intercept** &nbsp; The fitted mean log RT for LR.
+
+**directionRL** &nbsp; The fitted mean log RT for RL minus the fitted mean log RT for LR.
+
+## Recover the two fitted values
+
+```{r predictions}
+b <- coef(pooled)
+c(LR = b[[1]], RL = b[[1]] + b[[2]])
+with(d, tapply(log_rt, direction, mean))
+```
+
+Check your predictions against the two group means.
+
+## Did the pattern change?
+
+```{r estimands}
+summarise(d,
+          arithmetic_ms = mean(rt_ms),
+          geometric_ms = exp(mean(log_rt)),
+          .by = direction)
+```
+
+The arithmetic and geometric means give different weight to very long responses. Decide which comparison you want to describe.
+
+## What does this model overlook?
+
+Choose one participant and find their repeated judgements.
+
+```{r one}
+d |>
+  filter(participant == "simN001") |>
+  select(participant, item, direction, rt_ms) |>
+  head(4)
+```
+
+Which properties of these observations are shared? Would recruiting one more person give the same information as adding another trial?
+
+## Break | 10 minutes
+
+After the break we will allow people, then items, to have different baselines. Keep **05-guided.R** open at step 3.
+
+## What varies between participants?
+
+```{r subjectplot, echo=FALSE}
+ggplot(by_person, aes(average, reorder(participant, average))) +
+  geom_vline(xintercept = mean(d$log_rt), colour = "#be492b") +
+  geom_point(colour = "#0868ac", size = 1.6) +
+  scale_y_discrete(breaks = NULL) +
+  labs(x = "Observed mean log RT", y = "88 participants, ordered by mean")
+```
+
+Imagine moving the common baseline a little for each person. What should tell the model which trials belong together?
+
+## Guided step 2 | Group by person
+
+Complete the second blank with the column that identifies a respondent.
+
+```{r prompt2, eval=FALSE}
+people <- lmer(log_rt ~ direction + (1 | ...), data = d)
+```
+
+The 1 inside the parentheses gives the grouping factor a random intercept. Each participant has their own deviation from the common baseline.
+
+> Does this formula also allow a different direction effect for every person?
+
+## Read two parts of the output
+
+```{r personmodel}
+people <- lmer(log_rt ~ direction + (1 | participant), data = d)
+fixef(people)
+VarCorr(people)
+```
+
+Locate the common direction estimate and the standard deviation of the participant intercepts. Which values are on the log scale?
+
+## What does a shared effect look like?
+
+```{r personlines, echo=FALSE}
+ids <- arrange(by_person, average)$participant[c(8, 29, 53, 76)]
+grid <- expand_grid(participant = ids, direction = c("LR","RL"))
+grid$fitted <- predict(people, newdata = grid)
+ggplot(grid, aes(direction, fitted, group = participant, colour = participant)) +
+  geom_line(linewidth = 1.2) + geom_point(size = 3) +
+  labs(x = "Picture arrangement", y = "Predicted log RT", colour = "Person")
+```
+
+Four fitted participant profiles. The lines are parallel because the model specifies one shared direction effect.
+
+## Which observations share a picture?
+
+```{r crossing, echo=FALSE}
+d |>
+  filter(participant %in% sprintf("simN%03d", 1:8), item %in% sprintf("simI%03d", 1:12)) |>
+  ggplot(aes(item, participant, fill = direction)) +
+  geom_tile(width = .91, height = .87) +
+  scale_fill_manual(values = c(LR = "#0868ac", RL = "#da742f")) +
+  labs(x = "Picture item", y = "Participant", fill = "Direction")
+```
+
+Read across one row and down one column. A blank means no correct observation in this subset.
+
+## Crossed random intercepts
+
+A participant judges several items. Each item appears for several participants.
+
+| Shared source | Possible influence |
+| --- | --- |
+| Participant | Typical response speed |
+| Picture item | How easily the event can be identified |
+
+A trial can share a person with one observation and a picture with another. These two grouping factors are crossed.
+
+## Guided step 3 | Add the item
+
+Complete the last blank. Keep both grouping terms in the formula.
+
+```{r prompt3, eval=FALSE}
+crossed <- lmer(
+  log_rt ~ direction + (1 | participant) + ...,
+  data = d
+)
+```
+
+> Where would you look in the output to check that both sources of variation are present?
+
+## Check the fitted model
+
+```{r crossed}
+crossed <- lmer(
+  log_rt ~ direction + (1 | participant) + (1 | item),
+  data = d
+)
+fixef(crossed)
+VarCorr(crossed)
+```
+
+Which standard deviation describes the remaining trial-level variation?
+
+## Put the estimate back on a familiar scale
+
+```{r ratio}
+change <- fixef(crossed)[["directionRL"]]
+100 * (exp(change) - 1)
+```
+
+The predicted geometric mean RT for RL is about **1.07% lower** than for LR in this teaching model.
+
+A small point estimate alone cannot establish that the two conditions are equivalent.
+
+## Which questions remain open?
+
+The model estimates different response baselines across participants and pictures. It assumes one common direction effect.
+
+- Does the participant SD tell us which languages people use?
+- Can it reveal who had no opportunity to participate?
+- What would you need to investigate whether the effect varies with experience?
+
+## How far can we generalise? | 10 minutes
+
+Return to Rowena's discussion of sampling. Write a claim about picture direction that you could support with today's results. Compare it with a partner's claim.
+
+1. Name the population behind the observations.
+2. Describe a selection decision that could limit the claim.
+3. Identify a group or setting you would need to study next.
+
+> Where in the study would you make that change?
+
+## Optional exercise | Tagalog trials
+
+Open **05-independent.R** after class. The file simulates Tagalog-prime trials inspired by Experiment 1 of [Garcia et al. (2025)](https://doi.org/10.1080/23273798.2025.2558640).
+
+- Plot participant means and fit a direction model with participant and item intercepts.
+- Interpret the baseline, the contrast and one standard deviation.
+- Why would comparing these two experiments directly leave more than one possible explanation?
+
+Keep a runnable script, one figure and a short interpretation. No submission is required.
+
+## Where to go next
+
+- [Winter, Part 2](https://arxiv.org/pdf/1308.5499#page=22) for another guided mixed-effects example.
+- [Andrews, Chapter 9](https://github.com/mark-andrews/ddsr/releases/download/v22.7.31/chapter_09_linear.pdf) for normal linear models.
+- [Vasishth and Nicenboim (2016)](https://arxiv.org/abs/1601.01126) for hypothesis testing, errors and power.
+
+> When you next read a model result, ask who could take part, whose rows reached the model and how far the claim can travel.
+
+[Open the Friday session guide](guides/05-friday.html)

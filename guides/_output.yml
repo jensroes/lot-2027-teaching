@@ -1,0 +1,9 @@
+html_document:
+  toc: true
+  toc_depth: 2
+  toc_float:
+    collapsed: false
+    smooth_scroll: false
+  self_contained: true
+  mathjax: null
+  css: session-guide.css

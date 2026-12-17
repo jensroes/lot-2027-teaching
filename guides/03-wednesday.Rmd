@@ -1,0 +1,86 @@
+---
+title: "Wednesday | Who meets the eligibility criteria?"
+author: "Rowena Garcia and Jens Roeser"
+bibliography: references.bib
+csl: apa.csl
+link-citations: true
+---
+
+[Session slides](../03-wednesday.html) &middot; [Opening slide](../homework.html#2) &middot; [Homework slide](../homework.html#3) &middot; [Thursday's guide](04-thursday.html)
+
+All practice data are **simulated**. [Download the RStudio project](https://github.com/jensroes/lot-2027-teaching/archive/refs/heads/main.zip), extract the ZIP and open `lot-2027.Rproj`.
+
+## Before the practical
+
+Before the school, install [R](https://cran.r-project.org/) and [RStudio](https://posit.co/download/rstudio-desktop/), complete [BasicBasics 1-3](https://rladiessydney.org/courses/01-basicbasics-0) [@basicbasics] and run `install.packages(c("tidyverse", "lme4"))` once. Check that `library(tidyverse)` and `library(lme4)` both load.
+
+For Wednesday, read [Data transformation](https://r4ds.hadley.nz/data-transform), Chapter 3 of *R for Data Science* [@wickham2023]. Focus on selecting columns, filtering rows and summarising groups. Bring your notes on Rowena's vignette. Pick one background variable and consider how you would represent it in a data frame. Would you use it to describe respondents or to decide who enters the analysis?
+
+## Where to work
+
+Open `lot-2027.Rproj` in RStudio. Keep this guide open in your browser. Work in the scripts inside `exercises/`. Run one line or a complete block at a time. The project keeps the paths to `data/` the same for everyone.
+
+| Open in RStudio | What you will do |
+| --- | --- |
+| [03-sample.R](../exercises/03-sample.R) | Compare two eligibility rules in the recruitment example. |
+| [03-homework.R](../exercises/03-homework.R) | Reconsider an exposure classification in the exposure example. |
+
+<details>
+<summary>R cannot find the data file</summary>
+
+Run `list.files("data")`. You should see four CSV files. If you cannot see them, reopen the project file in the folder containing both `data/` and `exercises/`. Run the package and import lines again.
+
+</details>
+
+## Inspect the respondents
+
+Run the first block of `03-sample.R` through `count(people, reading_rating)`. Each of the 45 rows represents one respondent before final study selection.
+
+| Column | Meaning |
+| --- | --- |
+| `participant` | A code linking responses within this file. |
+| `reading_rating` | Self-rated English reading proficiency. Higher ratings indicate greater perceived proficiency. |
+| `lextale` | The LexTALE vocabulary score [@lemhofer2012] averages the proportions correct for words and nonwords. A value of 0.70 means 70%. |
+
+Ask which measure best addresses your vignette question. Predict whether the two rules below will select exactly the same people.
+
+## Try two rules
+
+1. Keep the supplied rule for a reading rating of at least 9. Replace the blank in `mutate()` with a test for a LexTALE score **above** 0.70.
+2. Run the whole block starting at `sample_rules <-`. Use the two logical columns to count the combinations. Find the people who meet one rule only.
+3. Run the filter and summary. How many would enter a study requiring both criteria? Change one threshold, rerun the block and describe who is affected.
+
+<details>
+<summary>Hint and check for the original thresholds</summary>
+
+Use `lextale > 0.70`. The four possible combinations include one empty cell. By default, `count()` prints only combinations that occur. The counts should add to 45. Thirty people meet both rules.
+
+</details>
+
+These thresholds are examples for this exercise. What would you need to justify using either threshold in your study?
+
+## Homework for Thursday
+
+Open `03-homework.R` and run the import again. The object `people` now describes **a different sample** of 75 simulated participants in a Chinese-English lexical decision task.
+
+1. Count `exposure_dominance` categories. Calculate percentages using all 75 people. Keep the unclassified records in your table.
+2. The original balanced category allows a gap of at most 10 percentage points between English and Chinese-family exposure. Create a second indicator for a gap of at most 5 points. Keep missing values as `NA`.
+3. Count the original category and your new indicator together. Which participants change classification? Look at the exposure percentages for someone classified as English-dominant.
+
+<details>
+<summary>Hint for comparing the rules</summary>
+
+Use `abs(english_pct - chinese_family_pct)` for the size of the gap. Compare it with 5 using `<=`. For example, percentages of 53 and 47 give a gap of 6. Would this person meet both rules?
+
+Check that two participants still have missing classifications. Missing exposure information cannot tell us whether the person uses one or several languages.
+
+</details>
+
+> Bring one table and two sentences. Explain what changed under the narrower definition and whether English dominance alone would justify calling someone monolingual. Use evidence from the file.
+
+[Continue to Thursday](04-thursday.html)
+
+## References
+
+::: {#refs}
+:::

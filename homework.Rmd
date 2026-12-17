@@ -1,0 +1,94 @@
+---
+title: "Diversifying psycholinguistics"
+subtitle: "From recruitment to interpretation"
+author: "Jens Roeser and Rowena Garcia"
+date: "LOT Winter School 2027, Amsterdam · Simulated practice data"
+output:
+  ioslides_presentation:
+    widescreen: true
+    incremental: false
+    css: [homework.css, presentation.css]
+    includes:
+      after_body: slide-navigation.html
+---
+
+## Wednesday | From a question to a column
+
+<p class="question">Would self-report and a vocabulary task select the same people?</p>
+
+Think back to Rowena's discussion of recruitment. Choose one background variable from your vignette.
+
+1. What does a self-rating of English reading tell us?
+2. What does a LexTALE score add?
+3. Predict who might qualify under one rule alone.
+
+<div class="take-home">Open <code>03-sample.R</code>. Each row represents one respondent.</div>
+
+## Wednesday | For Thursday
+
+<p class="question">Who counts as a balanced bilingual?</p>
+
+Use the simulated language exposure data in <code>03-homework.R</code>.
+
+- Count every participant, including those with missing exposure data.
+- Change the threshold for balanced exposure from 10 to 5 percentage points. Who changes category?
+- Would the label "English-dominant" answer Rowena's question about which languages someone uses?
+
+<div class="take-home">Bring one table and two sentences explaining what the classification leaves out.</div>
+
+## Thursday | From people to trials
+
+<p class="question">What would you miss by reporting just one mean?</p>
+
+Compare your exposure tables. Which participants were hardest to describe with a single label?
+
+Return to Rowena's example of collecting responses online. In the sentence-picture task, each person contributes several trials.
+
+- What does one row represent now?
+- Who contributes most to a mean calculated across trials?
+
+<div class="take-home">Count people and trials separately before plotting response times.</div>
+
+## Thursday | For Friday
+
+<p class="question">Do the same people respond faster in both directions?</p>
+
+Use <code>04-homework.R</code> and the Indonesian matching trials.
+
+- Plot mean response time for each picture direction.
+- Show the same comparison for individual participants.
+- Read [Winter (2013), Part 1](https://arxiv.org/pdf/1308.5499). Focus on the intercept and predictor (pp. 1-8) and repeated observations (pp. 20-21).
+
+<div class="take-home">Bring both plots with a caption each. Which feature of the online task would you want to check?</div>
+
+## Friday | From plots to a model
+
+<p class="question">How many people contributed those 988 correct responses?</p>
+
+Use yesterday's second plot. Find two participants with different average response times.
+
+- Can the same picture also appear for several participants?
+- Which parts of our model should reflect those repeated observations?
+- Recall Rowena's recruitment examples. Who had the opportunity to take part in the first place?
+
+<div class="take-home">Open <code>05-guided.R</code>. We will complete the model together.</div>
+
+## Friday | Optional independent practice
+
+<p class="question">What can we conclude about this sample?</p>
+
+Use <code>05-independent.R</code> with the Tagalog matching trials.
+
+1. Plot participant means and fit a model with random intercepts for participants and items.
+2. Interpret picture direction and the variation between participants.
+3. Use Rowena's sampling discussion to explain one limit on generalisation.
+
+<div class="take-home">Keep a runnable script, one plot and a short interpretation. No submission is required.</div>
+
+## Friday | Further reading
+
+<p class="question">Which part would you like to explore further?</p>
+
+- **Mixed effects in R**. [Winter (2013), Part 2](https://arxiv.org/pdf/1308.5499#page=22) develops the model we fitted together.
+- **Linear models**. [Andrews (2021), Chapter 9](https://github.com/mark-andrews/ddsr/releases/download/v22.7.31/chapter_09_linear.pdf) covers normal linear models in more depth.
+- **Statistical inference**. [Vasishth and Nicenboim (2016)](https://arxiv.org/abs/1601.01126) discuss hypothesis testing, power and errors.

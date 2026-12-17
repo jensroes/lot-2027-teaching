@@ -1,0 +1,280 @@
+---
+title: "Who meets our eligibility criteria?"
+subtitle: "Wednesday | Working with demographic data"
+author: "Jens Roeser and Rowena Garcia"
+date: "LOT Winter School 2027, Amsterdam · Simulated practice data"
+output:
+  ioslides_presentation:
+    widescreen: true
+    incremental: false
+    self_contained: true
+    css: [slides.css, presentation.css]
+    includes:
+      after_body: slide-navigation.html
+    highlight: pygments
+---
+
+```{r setup, include=FALSE}
+Sys.setenv(TZ = "Europe/Amsterdam")
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, comment = NA,
+                      fig.width = 10, fig.height = 4, fig.retina = 2,
+                      out.width = "88%", fig.align = "center")
+options(readr.show_col_types = FALSE, width = 75)
+```
+
+## From recruitment to a data frame
+
+Think back to Rowena's discussion of recruitment. Choose one background variable from your vignette.
+
+1. What would you call its column?
+2. What values might appear in it?
+3. Which values, if any, would you use to select respondents?
+
+[Wednesday's guide](guides/03-wednesday.html)
+
+## Two measures of language experience
+
+Suppose we are recruiting for a reading task. Imagine two applicants.
+
+| Applicant | English reading self-rating | Vocabulary task |
+| --- | ---: | ---: |
+| A | 10 | 62.5% |
+| B | 8 | 75% |
+
+Would you make the same decision using each column? Which measure is closer to what your task requires?
+
+## Why study bilingual experience?
+
+People who use several languages may read most often in one and speak most often in another.
+
+In our simulated recruitment sample we have a self-rating of English reading and responses to a vocabulary task. Both can vary among people recruited for a bilingual study.
+
+> Today we will change a screening rule and see exactly whose data remain.
+
+## Open the workshop project
+
+1. Open **lot-2027.Rproj** in RStudio.
+2. Find **exercises/03-sample.R** and open it.
+3. Run the package line. Run each complete block as we reach it.
+
+```{r packages}
+library(tidyverse)
+```
+
+The project contains a folder for scripts and another for tidy data files.
+
+## What is in the data folder?
+
+```{r files}
+list.files("data", pattern = "[.]csv$")
+```
+
+| File | Unit |
+| --- | --- |
+| bilingual.csv | One respondent in the recruitment example |
+| exposure.csv | One participant in the exposure example |
+| indonesian.csv and tagalog.csv | One matching trial |
+
+Participant codes belong to their own study. Keep the files separate.
+
+## Read the first table
+
+```{r import}
+people <- read_csv("data/bilingual.csv")
+head(people, 4)
+```
+
+The arrow stores the result under the name `people`. Look at the values and the column types.
+
+## Inspect before changing anything
+
+```{r inspect}
+glimpse(people)
+```
+
+- Does each column have the type you expected?
+- Is LexTALE on a 0 to 1 or a 0 to 100 scale?
+- Should we calculate the mean of a participant code?
+
+## Count people and rows
+
+```{r ids}
+summarise(people,
+          rows = n(),
+          respondents = n_distinct(participant))
+```
+
+A matching count is useful here. Tomorrow each person will appear on several rows.
+
+## Keep the columns for one question
+
+```{r select}
+ratings <- select(people, participant, reading_rating)
+head(ratings, 3)
+```
+
+What does `ratings` leave out? Check that `people` still has all three variables.
+
+## Count each response
+
+```{r count}
+count(people, reading_rating)
+```
+
+Before we run a filter, work out how many people would qualify if a rating of **at least 9** were required.
+
+## First check | 5 minutes
+
+Use the top of `03-sample.R`. Stop before the incomplete line.
+
+1. Find someone who gave a high self-rating.
+2. Inspect that person's LexTALE score.
+3. Predict whether everyone with a rating of 9 or 10 will exceed 70% on LexTALE.
+
+> What exactly does a high self-rating establish?
+
+## Break | 10 minutes
+
+Keep the project open. After the break we will turn both criteria into explicit decisions.
+
+## Keep rows that meet a condition
+
+```{r filter}
+rated_high <- filter(people, reading_rating >= 9)
+nrow(rated_high)
+```
+
+`>=` includes a rating of 9. Predict the count if we changed it to `>`.
+
+## Make each decision visible
+
+```{r flag}
+flagged <- mutate(people, high_rating = reading_rating >= 9)
+head(flagged, 4)
+```
+
+A logical column lets us inspect both included and excluded respondents.
+
+## Read a pipeline from top to bottom
+
+```{r pipe}
+people |>
+  filter(reading_rating >= 9) |>
+  count(reading_rating)
+```
+
+The pipe passes the result of one step to the next function. Which rows reached `count()`?
+
+## How is LexTALE measured?
+
+A respondent judges words and nonwords. We average accuracy for the two types.
+
+| Example | Accuracy |
+| --- | ---: |
+| 32 of 40 words | 0.80 |
+| 12 of 20 nonwords | 0.60 |
+| Mean of the two proportions | 0.70 |
+
+Would this example meet a rule requiring a score **above** 0.70?
+
+## Complete the rule | 5 minutes
+
+In `03-sample.R` replace the blank with a test for a score above 0.70. Run the entire assignment.
+
+```{r prompt, eval=FALSE}
+sample_rules <- people |>
+  select(participant, reading_rating, lextale) |>
+  mutate(high_rating = reading_rating >= 9,
+         high_score = ...)
+```
+
+> How many combinations of two logical decisions are possible?
+
+## Count the combinations
+
+```{r rules}
+sample_rules <- people |>
+  select(participant, reading_rating, lextale) |>
+  mutate(high_rating = reading_rating >= 9,
+         high_score = lextale > 0.70)
+count(sample_rules, high_rating, high_score)
+```
+
+Which combination is absent? Do all the counts together recover 45?
+
+## Describe the overlap
+
+```{r overlap, echo=FALSE}
+library(ggplot2)
+ggplot(sample_rules, aes(reading_rating, lextale)) +
+  geom_vline(xintercept = 8.5, linetype = 2) +
+  geom_hline(yintercept = .7, linetype = 2) +
+  geom_count(colour = "#0868ac", alpha = .8) +
+  scale_x_continuous(breaks = 7:10) +
+  labs(x = "English reading self-rating", y = "LexTALE", size = "People") +
+  theme_minimal(base_size = 17)
+```
+
+Where are the people who qualify on the self-rating alone?
+
+## Apply both criteria
+
+```{r both}
+included <- filter(sample_rules, high_rating & high_score)
+summarise(included, n_people = n(),
+          mean_score = mean(lextale))
+```
+
+How does this mean depend on the rule we just applied?
+
+## Summarise within groups
+
+```{r grouped}
+summarise(sample_rules,
+          respondents = n(),
+          mean_score = mean(lextale),
+          .by = high_rating)
+```
+
+How many rows do we get? What does a row represent now?
+
+## Change one decision | 10 minutes
+
+Return to the script. Change the vocabulary threshold to **above 0.80**. Keep the self-rating rule fixed.
+
+1. Rerun the code from `sample_rules` onwards.
+2. Compare the number meeting both rules with your original count.
+3. Explain which question might justify the stricter rule.
+
+Keep the original results for comparison.
+
+## Report the decision
+
+With the original thresholds, 35 met the rating rule, 40 met the vocabulary rule and 30 met both.
+
+> "Of 45 respondents, 30 met both illustrative criteria. We restricted the exercise to respondents rating their reading at least 9 and scoring above 0.70 on LexTALE."
+
+Would this description establish how many respondents are bilingual? What else would you need to know?
+
+## A different sample for tonight
+
+Our Chinese-English example includes 75 simulated participants. The file describes percentage exposure to English, Chinese varieties and other languages.
+
+```{r exposure}
+exposure <- read_csv("data/exposure.csv")
+count(exposure, exposure_dominance)
+```
+
+How will you keep incomplete records visible?
+
+## Homework | One table for Thursday
+
+Work individually in **03-homework.R**.
+
+1. Count the original categories. Use all 75 people as the denominator.
+2. Change the maximum gap for balanced exposure from 10 to 5 percentage points. Cross-tabulate the two classifications.
+3. Keep missing values missing.
+
+> Bring one table and two sentences. What changed? Does English dominance establish monolingualism?
+
+[Open the Wednesday session guide](guides/03-wednesday.html)

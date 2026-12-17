@@ -1,0 +1,80 @@
+/* Shared by the methods and homework decks. */
+slides > slide.title-slide {
+  background: #102940 url("assets/amsterdam-snow.jpg") center / cover;
+}
+.title-slide hgroup {
+  inset: auto 0 0;
+  background: linear-gradient(transparent, rgba(6, 29, 49, .87) 30%, #061d31 100%);
+  padding: 105px 60px 40px;
+}
+.title-slide hgroup h1, .title-slide hgroup h2, .title-slide hgroup p {
+  color: white;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.title-slide hgroup h1 { font-size: 49px; }
+.title-slide hgroup h2 { font-size: 29px; margin-top: 9px; }
+.title-slide hgroup p { font-size: 22px; margin-top: 24px; }
+.title-slide .photo-credit {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  font-size: 14px;
+  color: #cedeea;
+}
+.photo-credit a { color: inherit; border-bottom: 1px solid currentColor; }
+slides > slide.title-slide::after { pointer-events: none; }
+
+#course-slide-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: fixed;
+  bottom: 8px;
+  right: max(12px, calc(50% - 550px));
+  z-index: 10000;
+  color: #e1eaf3;
+  font: 16px/1.2 system-ui, sans-serif;
+}
+#course-slide-navigation button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #71889c;
+  border-radius: 7px;
+  background: #11283c;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#course-slide-navigation button:last-child { background: #084081; }
+#course-slide-navigation button:hover:enabled { background: #0868ac; }
+#course-slide-navigation button:focus-visible { outline: 3px solid #89cdf9; outline-offset: 2px; }
+#course-slide-navigation button:disabled { opacity: .55; cursor: default; }
+#course-slide-position {
+  min-width: 60px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+body.overview #course-slide-navigation { display: none; }
+@media screen {
+  /* Keep the controls clear of the slide, including in a small browser window. */
+  html, body { overflow: hidden; }
+  body { min-height: 0; position: fixed; }
+  body:not(.overview) slides {
+    height: calc(100% - 60px);
+    transform: scale(var(--slide-scale, 1));
+  }
+  slides > slide:not(.nobackground)::after { display: none; }
+}
+@media (max-width: 480px) {
+  #course-slide-navigation .navigation-word { display: none; }
+}
+@media print {
+  #course-slide-navigation { display: none; }
+}

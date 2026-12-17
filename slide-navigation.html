@@ -1,0 +1,56 @@
+<!-- Adapted from PSYC40940. ioslides inserts after_body inside <slides>. -->
+<nav id="course-slide-navigation" aria-label="Slide navigation">
+  <button type="button" aria-label="Previous slide" title="Previous slide (Left arrow)">
+    <span aria-hidden="true">←</span><span class="navigation-word">Previous</span>
+  </button>
+  <span id="course-slide-position" aria-live="polite" aria-atomic="true"></span>
+  <button type="button" aria-label="Next slide" title="Next slide (Right arrow)">
+    <span class="navigation-word">Next</span><span aria-hidden="true">→</span>
+  </button>
+</nav>
+<small class="photo-credit">
+  <a href="https://commons.wikimedia.org/wiki/File:Amsterdam-Schnee.jpg" target="_blank" rel="noopener">Photo by Matthias v.d. Elbe</a>
+  · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
+</small>
+<script>
+(function () {
+  const slides = document.querySelector('slides');
+  const title = slides.querySelector('.title-slide');
+  const nav = document.getElementById('course-slide-navigation');
+  const [previous, next] = nav.querySelectorAll('button');
+  const position = document.getElementById('course-slide-position');
+  document.body.appendChild(nav);
+  title.querySelector('hgroup').appendChild(document.querySelector('.photo-credit'));
+
+  function fit() {
+    const current = slides.querySelector('slide.current') || title;
+    const scale = Math.min(1, slides.clientWidth / current.offsetWidth,
+                           slides.clientHeight / current.offsetHeight);
+    slides.style.setProperty('--slide-scale', scale);
+  }
+
+  // The first slideenter fires during deck construction, before window.slidedeck exists.
+  const count = slides.querySelectorAll('slide:not([hidden], .hidden, .backdrop)').length;
+  document.addEventListener('slideenter', function (event) {
+    if (!position.textContent) {
+      // ioslides drops widescreen on phones. Scale the original layout instead.
+      slides.classList.add('layout-widescreen');
+      fit();
+    }
+    previous.disabled = event.slideNumber === 1;
+    next.disabled = event.slideNumber === count;
+    position.textContent = event.slideNumber + ' / ' + count;
+  });
+  window.addEventListener('resize', fit);
+  previous.addEventListener('click', () => window.slidedeck.prevSlide());
+  next.addEventListener('click', () => window.slidedeck.nextSlide());
+
+  // Leave button activation to the browser so Space never moves two slides.
+  window.addEventListener('keydown', function (event) {
+    if (nav.contains(event.target) && (event.key === 'Enter' || event.key === ' ')) {
+      event.stopPropagation();
+    }
+  }, true);
+  nav.addEventListener('touchstart', event => event.stopPropagation(), { passive: true });
+})();
+</script>

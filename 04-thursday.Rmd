@@ -1,0 +1,293 @@
+---
+title: "What do the averages conceal?"
+subtitle: "Thursday | Visualising exposure and response times"
+author: "Jens Roeser and Rowena Garcia"
+date: "LOT Winter School 2027, Amsterdam · Simulated practice data"
+output:
+  ioslides_presentation:
+    widescreen: true
+    incremental: false
+    self_contained: true
+    css: [slides.css, presentation.css]
+    includes:
+      after_body: slide-navigation.html
+    highlight: pygments
+---
+
+```{r setup, include=FALSE}
+Sys.setenv(TZ = "Europe/Amsterdam")
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, comment = NA,
+                      fig.width = 10, fig.height = 4, fig.retina = 2,
+                      out.width = "88%", fig.align = "center")
+options(readr.show_col_types = FALSE, width = 75)
+```
+
+## Compare your exposure tables
+
+Which people changed category when you tightened the balance rule?
+
+- Explain your denominator to a partner.
+- Locate the two people with missing exposure values.
+- Return to Rowena's question about recruitment. Who would disappear if complete records were required?
+
+[Thursday's guide](guides/04-thursday.html) &middot; 5 minutes
+
+## Check the classification
+
+```{r exposure}
+library(tidyverse)
+exposure <- read_csv("data/exposure.csv")
+exposure |>
+  mutate(balanced_5 = abs(english_pct - chinese_family_pct) <= 5) |>
+  count(exposure_dominance, balanced_5)
+```
+
+A narrower rule changes one person's classification. What else might we miss in the table?
+
+## Four apparently similar datasets
+
+```{r quartet, echo=FALSE}
+theme_set(theme_minimal(base_size = 16))
+four <- map_dfr(1:4, function(i)
+  tibble(set = LETTERS[i], x = anscombe[[i]], y = anscombe[[i+4]]))
+print(as.data.frame(summarise(four, mean_x = mean(x),
+      mean_y = round(mean(y), 2), correlation = round(cor(x,y), 2), .by = set)),
+      row.names = FALSE)
+```
+
+Each set contains 11 pairs of observations. Sketch a relationship between x and y that could produce these summaries.
+
+> How similar do you expect the four plots to look?
+
+## Anscombe's quartet
+
+```{r anscombe, echo=FALSE}
+ggplot(four, aes(x, y)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "#ac4627") +
+  geom_point(size = 3, colour = "#0868ac") +
+  facet_wrap(~set, nrow = 1)
+```
+
+Which plot makes you question a straight line? Which depends heavily on one point? [Anscombe (1973)](https://doi.org/10.1080/00031305.1973.10478966)
+
+## How much can a summary hide?
+
+Open the [Datasaurus Dozen](https://www.research.autodesk.com/publications/same-stats-different-graphs/). Compare the dinosaur with two other patterns.
+
+- Which features of the shapes disappear when we calculate a mean?
+- Would a correlation identify the dinosaur?
+
+All 13 patterns have nearly identical means, standard deviations and correlations. [Matejka & Fitzmaurice (2017)](https://doi.org/10.1145/3025453.3025912)
+
+## What should a point stand for?
+
+For today's first plot we want to see how reported English exposure relates to exposure to Chinese varieties.
+
+| Choice | Our decision |
+| --- | --- |
+| Data | One row per participant with both values |
+| Aesthetics | Two percentages mapped to x and y |
+| Geometry | One point for each participant |
+
+Open a new R script in the LOT project. Use the first example in the [guide](guides/04-thursday.html).
+
+## Which rows reach the plot?
+
+```{r complete}
+known <- filter(exposure, !is.na(english_pct),
+                !is.na(chinese_family_pct))
+nrow(known)
+```
+
+The exclamation mark reverses the result of `is.na()`.
+
+> Write a caption that accounts for everyone who was in the file.
+
+## Map the two axes
+
+```{r map, fig.height=3.2}
+p <- ggplot(known, aes(x = english_pct, y = chinese_family_pct))
+p
+```
+
+Which layer will draw the observations?
+
+## Add the points
+
+```{r points, fig.height=3.3}
+p + geom_point(colour = "#0868ac", size = 3)
+```
+
+Several people can have exactly the same coordinates.
+
+## Map a variable to colour
+
+```{r colour, fig.height=3.3}
+p + geom_point(aes(colour = exposure_dominance), size = 3)
+```
+
+A variable inside `aes()` tells the plot which colour each observation gets.
+
+## Compare with equal exposure
+
+```{r equal, echo=FALSE}
+p + geom_abline(slope = 1, intercept = 0, colour = "grey60") +
+  geom_point(aes(colour = exposure_dominance), size = 3, alpha = .7) +
+  coord_equal(xlim = c(0,100), ylim = c(0,100)) +
+  labs(x = "English exposure (%)", y = "Chinese-family exposure (%)",
+       colour = "Exposure group")
+```
+
+The diagonal marks equal exposure. What determines the colours?
+
+## Your turn | 12 minutes
+
+Use the code in **Build a plot in layers** in the guide.
+
+1. Add the diagonal and labels to your plot.
+2. Map your stricter balance indicator to colour.
+3. Find a point whose colour changes. Why do its coordinates stay fixed?
+
+> Does a clear separation of colours provide independent evidence for the categories?
+
+## What could this plot establish?
+
+Exposure percentages describe aspects of these participants' experience. The group labels are calculated from the same values.
+
+The plot cannot tell us who saw the invitation, who declined or what the distribution looks like in the wider population.
+
+Which additional evidence would help you assess recruitment bias?
+
+## Break | 10 minutes
+
+After the break we move from one row per participant to several judgements from each person.
+
+## From the online study to a trial
+
+1. Read a sentence.
+2. Decide whether a picture matches the sentence.
+3. Describe another picture.
+
+We simulate the **matching phase** of a [priming experiment](https://doi.org/10.1080/23273798.2025.2558640). Which step produces the response times we analyse?
+
+## Which way does the action go?
+
+| Direction | On the left | On the right |
+| --- | --- | --- |
+| LR → | Person pushing | Person being pushed |
+| RL ← | Person being pushed | Person pushing |
+
+In both pictures the same person pushes the other. Only their positions change. Which column in our data records this?
+
+## Open the trial file
+
+```{r trials}
+trials <- read_csv("data/indonesian.csv")
+head(trials, 4)
+```
+
+These simulated trials follow the Indonesian-prime example in Experiment 3. Each row records one picture judgement. How many people appear in these four rows?
+
+## Count the people behind the trials
+
+```{r counts}
+summarise(trials, rows = n(), people = n_distinct(participant))
+matches <- filter(trials, correct)
+summarise(matches, rows = n(), people = n_distinct(participant))
+```
+
+What changed after we selected correct judgements?
+
+## Who contributes more observations?
+
+```{r weights, fig.height=3.2}
+count(matches, participant) |>
+  ggplot(aes(n)) +
+  geom_bar(fill = "#0868ac") +
+  labs(x = "Correct trials per person", y = "Participants")
+```
+
+How much weight does a person with 14 trials have in a trial mean compared with someone with seven?
+
+## Plot response times in milliseconds
+
+```{r distribution, fig.height=3.3}
+ggplot(matches, aes(rt_ms)) +
+  geom_histogram(bins = 40, fill = "#0868ac", colour = "white")
+```
+
+Where are most of the observations? What is difficult to see?
+
+## Investigate an unusually long response
+
+```{r longest}
+slice_max(matches, rt_ms, n = 1)
+```
+
+Think about the technical checks in the online data collection paper.
+
+- Could there have been a loading delay, an interruption or a difficult decision?
+- What evidence would distinguish these possibilities?
+- Which of those details are actually in this file?
+
+## Zoom in without dropping rows
+
+```{r zoom, fig.height=3.1}
+ggplot(matches, aes(rt_ms)) +
+  geom_histogram(binwidth = 200, fill = "#0868ac") +
+  coord_cartesian(xlim = c(0, 6000))
+```
+
+The visible window ends at six seconds. Keep the full range available when presenting this view.
+
+## Does one response matter?
+
+```{r sensitivity, echo=FALSE}
+compare <- bind_rows(
+  mutate(matches, view = "All correct trials"),
+  mutate(slice_min(matches, rt_ms, n = nrow(matches)-1),
+         view = "Without longest trial"))
+compare |>
+  summarise(mean_ms = round(mean(rt_ms)), .by = c(view,direction)) |>
+  pivot_wider(names_from = direction, values_from = mean_ms)
+```
+
+The ordering of the means changes. This is a sensitivity check. It cannot tell us whether the observation is invalid or the sample is biased.
+
+> Which decision would have been defensible before seeing the result?
+
+## Plan the comparison | 5 minutes
+
+Start **04-homework.R**. Keep all correct matches, including the longest response.
+
+| Question | Group before taking the mean |
+| --- | --- |
+| What is the average for each direction? | Direction |
+| How does each person respond in each direction? | Participant and direction |
+
+How many rows do you expect in each summary?
+
+## Connect the right points
+
+Suppose you have calculated a table called `person_means` with one mean per person and direction.
+
+```{r lines, eval=FALSE}
+ggplot(person_means,
+       aes(x = direction, y = mean_rt, group = participant)) +
+  geom_line(alpha = 0.3) +
+  geom_point()
+```
+
+Which column tells the line where to go? What would a downward line mean?
+
+## Homework | Two plots for Friday
+
+Complete **04-homework.R** individually. Use the same correct Indonesian trials throughout.
+
+- Plot the two direction means and the paired participant means in separate figures. Label time in milliseconds.
+- Bring a caption for each plot and one example of related observations.
+- Read [Winter (2013), Part 1](https://arxiv.org/pdf/1308.5499), focusing on pp. 1-8 and 20-21.
+
+> Does the overall pattern describe everyone?
+
+[Open the Thursday session guide](guides/04-thursday.html)

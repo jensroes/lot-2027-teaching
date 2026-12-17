@@ -1,0 +1,43 @@
+/* LPLUS discussion colours. */
+slides > slide hgroup h2 {
+  color: #084081;
+  font-size: 38px;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+slides > slide article {
+  color: #303e44;
+  font-size: 26px;
+  line-height: 1.32;
+  margin-top: 26px;
+}
+slides > slide article strong { color: #084081; }
+slides > slide article p { margin: 0 0 .8em; }
+slides > slide article a { color: #0868ac; }
+slides > slide article pre {
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 12px 0;
+  width: 100%;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  left: 0;
+}
+slides > slide article pre code { font-size: inherit; line-height: inherit; }
+slides > slide article table { font-size: 23px; margin: .7em 0; }
+slides > slide article table td, slides > slide article table th { padding: 10px 13px; }
+slides > slide article table th { background: #12618c; color: white; }
+slides > slide article blockquote {
+  border-left: 7px solid #0868ac;
+  background: #e7f1f8;
+  color: #084081;
+  padding: 14px 20px;
+  margin: 20px 0;
+  font-style: normal;
+}
+slides > slide article blockquote p { margin: 0; }
+slides > slide article img { max-height: 388px; max-width: 100%; object-fit: contain; }
+slides > slide article .figure { margin: 0; text-align: center; }
+slides > slide article .source-note { font-size: 18px; color: #485761; }
+slides > slide article .pair { display: flex; justify-content: space-around; text-align: center; }
+slides > slide article .pair img { width: 365px; display: block; margin: 8px 0; }
