@@ -8,24 +8,24 @@ Extract the entire ZIP. On Windows, right-click and choose **Extract All**. On a
 
 ## Slides and session guides
 
-Open the HTML decks in a browser. Use Previous and Next at the bottom of the screen or the left and right arrow keys. Each R Markdown source knits independently with the shared `presentation.css` and `slide-navigation.html` files.
+Open the HTML decks in [`slides/`](slides/) in a browser. Use Previous and Next at the bottom of the screen or the left and right arrow keys. Each R Markdown source knits independently with the shared `presentation.css` and `slide-navigation.html` files.
 
 The title photograph is [Amsterdam-Schnee](https://commons.wikimedia.org/wiki/File:Amsterdam-Schnee.jpg) by Matthias v.d. Elbe, 4 December 2010, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The slides display a cropped view of the Wikimedia Commons preview.
 The methods practicals run from Wednesday to Friday. See [Working in RStudio](#working-in-rstudio) for pre-course setup.
 
 | Day | Session slides | Editable source |
 | --- | --- | --- |
-| Wednesday | [Data wrangling](03-wednesday.html) | [03-wednesday.Rmd](03-wednesday.Rmd) |
-| Thursday | [Visualisation](04-thursday.html) | [04-thursday.Rmd](04-thursday.Rmd) |
-| Friday | [Mixed effects](05-friday.html) | [05-friday.Rmd](05-friday.Rmd) |
+| Wednesday | [Data wrangling](slides/03-wednesday.html) | [03-wednesday.Rmd](slides/03-wednesday.Rmd) |
+| Thursday | [Visualisation](slides/04-thursday.html) | [04-thursday.Rmd](slides/04-thursday.Rmd) |
+| Friday | [Mixed effects](slides/05-friday.html) | [05-friday.Rmd](slides/05-friday.Rmd) |
 
-Each deck ends with the assignment or optional practice. The [short homework and handover deck](homework.html) is also available separately.
+Each deck ends with the assignment or optional practice. The [short homework and handover deck](slides/homework.html) is also available separately.
 
 | Day | Session guide | Homework slide |
 | --- | --- | --- |
-| Wednesday | [Eligibility and data wrangling](guides/03-wednesday.html) | [Exposure table](homework.html#3) |
-| Thursday | [Visualising individual differences](guides/04-thursday.html) | [Two plots](homework.html#5) |
-| Friday | [Modelling repeated responses](guides/05-friday.html) | [Optional independent exercise](homework.html#7) |
+| Wednesday | [Eligibility and data wrangling](guides/03-wednesday.html) | [Exposure table](slides/homework.html#3) |
+| Thursday | [Visualising individual differences](guides/04-thursday.html) | [Two plots](slides/homework.html#5) |
+| Friday | [Modelling repeated responses](guides/05-friday.html) | [Optional independent exercise](slides/homework.html#7) |
 
 ## Working in RStudio
 

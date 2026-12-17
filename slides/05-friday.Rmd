@@ -16,6 +16,8 @@ output:
 
 ```{r setup, include=FALSE}
 Sys.setenv(TZ = "Europe/Amsterdam")
+# Run examples from the RStudio project root when knitting this deck directly.
+knitr::opts_knit$set(root.dir = dirname(dirname(knitr::current_input(dir = TRUE))))
 knitr::opts_chunk$set(message = FALSE, warning = FALSE, comment = NA,
                       fig.width = 10, fig.height = 4, fig.retina = 2,
                       out.width = "88%", fig.align = "center")
@@ -30,7 +32,7 @@ Compare your figures with a partner. Pick two participants whose responses diffe
 - Which observations in your plot came from the same person?
 - Which observations might share an item?
 
-[Friday's guide](guides/05-friday.html) &middot; 5 minutes
+[Friday's guide](../guides/05-friday.html) &middot; 5 minutes
 
 ## What is the comparison?
 
@@ -352,4 +354,4 @@ Keep a runnable script, one figure and a short interpretation. No submission is 
 
 > When you next read a model result, ask who could take part, whose rows reached the model and how far the claim can travel.
 
-[Open the Friday session guide](guides/05-friday.html)
+[Open the Friday session guide](../guides/05-friday.html)

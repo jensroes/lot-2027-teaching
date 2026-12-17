@@ -16,6 +16,8 @@ output:
 
 ```{r setup, include=FALSE}
 Sys.setenv(TZ = "Europe/Amsterdam")
+# Run examples from the RStudio project root when knitting this deck directly.
+knitr::opts_knit$set(root.dir = dirname(dirname(knitr::current_input(dir = TRUE))))
 knitr::opts_chunk$set(message = FALSE, warning = FALSE, comment = NA,
                       fig.width = 10, fig.height = 4, fig.retina = 2,
                       out.width = "88%", fig.align = "center")
@@ -30,7 +32,7 @@ Think back to Rowena's discussion of recruitment. Choose one background variable
 2. What values might appear in it?
 3. Which values, if any, would you use to select respondents?
 
-[Wednesday's guide](guides/03-wednesday.html)
+[Wednesday's guide](../guides/03-wednesday.html)
 
 ## Two measures of language experience
 
@@ -283,4 +285,4 @@ Work individually in **03-homework.R**.
 
 > Bring one table and two sentences. What changed? Does English dominance establish monolingualism?
 
-[Open the Wednesday session guide](guides/03-wednesday.html)
+[Open the Wednesday session guide](../guides/03-wednesday.html)

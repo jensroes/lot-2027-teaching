@@ -6,7 +6,7 @@ csl: apa.csl
 link-citations: true
 ---
 
-[Session slides](../03-wednesday.html) &middot; [Opening slide](../homework.html#2) &middot; [Homework slide](../homework.html#3) &middot; [Thursday's guide](04-thursday.html)
+[Session slides](../slides/03-wednesday.html) &middot; [Opening slide](../slides/homework.html#2) &middot; [Homework slide](../slides/homework.html#3) &middot; [Thursday's guide](04-thursday.html)
 
 ## Before the practical
 

@@ -16,6 +16,8 @@ output:
 
 ```{r setup, include=FALSE}
 Sys.setenv(TZ = "Europe/Amsterdam")
+# Run examples from the RStudio project root when knitting this deck directly.
+knitr::opts_knit$set(root.dir = dirname(dirname(knitr::current_input(dir = TRUE))))
 knitr::opts_chunk$set(message = FALSE, warning = FALSE, comment = NA,
                       fig.width = 10, fig.height = 4, fig.retina = 2,
                       out.width = "88%", fig.align = "center")
@@ -30,7 +32,7 @@ Which people changed category when you tightened the balance rule?
 - Locate the two people with missing exposure values.
 - Return to Rowena's question about recruitment. Who would disappear if complete records were required?
 
-[Thursday's guide](guides/04-thursday.html) &middot; 5 minutes
+[Thursday's guide](../guides/04-thursday.html) &middot; 5 minutes
 
 ## Check the classification
 
@@ -90,7 +92,7 @@ For today's first plot we want to see how reported English exposure relates to e
 | Aesthetics | Two percentages mapped to x and y |
 | Geometry | One point for each participant |
 
-Open a new R script in the LOT project. Use the first example in the [guide](guides/04-thursday.html).
+Open a new R script in the LOT project. Use the first example in the [guide](../guides/04-thursday.html).
 
 ## Which rows reach the plot?
 
@@ -290,4 +292,4 @@ Complete **04-homework.R** individually. Use the same correct Indonesian trials 
 
 > Does the overall pattern describe everyone?
 
-[Open the Thursday session guide](guides/04-thursday.html)
+[Open the Thursday session guide](../guides/04-thursday.html)
