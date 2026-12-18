@@ -96,7 +96,12 @@ article h3 { margin-bottom: 8px; }
 .role { color: #684457; font-size: 15px; }
 article > p, .bio-links { grid-column: 1 / -1; }
 .bio-links { display: flex; gap: 22px; flex-wrap: wrap; align-self: end; }
-#publications { padding-block: 40px; }
+#publications { padding-bottom: 40px; }
+main > section[hidden], .subnav[hidden] { display: none; }
+main h3 { scroll-margin-top: 18px; }
+nav a[aria-current="location"] { background: #762746; color: white; }
+main:focus, main h2:focus, main h3:focus { outline: none; }
+main:focus-visible, main h2:focus-visible, main h3:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
 #publications h3 { color: var(--wine); padding: 18px 0 12px; }
 .papers li { grid-template-columns: 60px minmax(0, 815px); padding-block: 18px; }
 .papers span { font-weight: 650; }

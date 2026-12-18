@@ -1,9 +1,10 @@
-# Wednesday homework | Bring a table and two sentences to Thursday.
+# Wednesday homework | Bring your table and one question to Thursday.
 library(tidyverse)
 people <- read_csv("data/exposure.csv")
 
 # 1. Count participants by exposure_dominance. Include missing classifications.
 #    Use the full sample as the denominator when reporting percentages.
+#    Use the same method as for age bands. The count column is now called n.
 
 # 2. A balanced profile here means English and Chinese-family exposure
 #    differ by at most 10 percentage points. Create a stricter indicator
@@ -13,5 +14,10 @@ people <- read_csv("data/exposure.csv")
 # 3. Cross-tabulate the original classification and your new indicator.
 #    How many people move out of the balanced group?
 
-# 4. Return to Rowena's recruitment question. Would "English-dominant"
-#    justify describing someone as monolingual? Use evidence from the file.
+# 4. How much exposure to Chinese varieties do English-dominant readers report?
+#    Calculate the smallest and largest percentages in that group.
+english_group <- filter(people, exposure_dominance == "English-dominant")
+#    Try min() and max() on chinese_family_pct inside summarise().
+
+# Pinyin and English both use Latin letters. Which question would help us
+# investigate whether reading English affects Pinyin word recognition?

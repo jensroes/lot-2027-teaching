@@ -22,36 +22,65 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE, comment = NA,
                       fig.width = 10, fig.height = 4, fig.retina = 2,
                       out.width = "88%", fig.align = "center")
 options(readr.show_col_types = FALSE, width = 75)
+# Trim padding at the ends of printed tibble rows in the HTML source.
+format_output <- knitr::knit_hooks$get("output")
+knitr::knit_hooks$set(output = function(x, options) {
+  format_output(gsub(" +(?=\\n)", "", x, perl = TRUE), options)
+})
 ```
 
-## From recruitment to a data frame
+## Who reaches the experiment?
 
-Think back to Rowena's discussion of recruitment. Choose one background variable from your vignette.
+Rowena showed how a response can send someone to the next task or end their session. Think back to Tuesday’s vignette.
 
-1. What would you call its column?
-2. What values might appear in it?
-3. Which values, if any, would you use to select respondents?
+1. Which question would you ask everyone?
+2. Would you use the answer to describe the sample or to decide who can take part?
 
-[Wednesday's guide](../guides/03-wednesday.html)
+> Let’s check who would be lost before we apply any exclusions.
 
-## Bilingualism and biliteracy
+[Wednesday’s guide](../guides/03-wednesday.html)
 
-Someone might speak two languages every day but read and write almost entirely in one. How would you assess their **biliteracy**?
+## What do we need to know about a writer?
 
-In the picture naming study, adults typed the English name of each picture. The researchers measured how long it took to start typing and the pauses between keystrokes.
+In the picture naming study, a string of letters briefly appeared over a picture. Adults typed the picture name in English.
 
-> Which language experiences would matter for this task?
+Would shared letters change how quickly monolingual and bilingual adults started typing or how long they paused between keystrokes?
 
-## Two measures of language experience
+> We have data from 45 bilingual applicants. Would you ask them about reading, writing or both?
 
-Imagine two applicants for the typing task.
+## Choosing a language background questionnaire
+
+| What do you need? | Example question | Response |
+| --- | --- | --- |
+| Exposure (LEAP-Q) | What share of the language you encounter is English? | 0–100% |
+| Use by context (LSBQ) | Which languages do you use with friends? | Select all that apply |
+
+We wrote these examples for class. How would you code more than one language?
+
+[Marian et al. (2007)](https://doi.org/10.1044/1092-4388%282007/067%29) · [Anderson et al. (2018)](https://doi.org/10.3758/s13428-017-0867-9)
+
+## From a question to a column
+
+| Example item or task | Column | Values |
+| --- | --- | --- |
+| How well do you read English? | `reading_rating` | 0–10 |
+| How well do you write English? | `writing_rating` | 0–10 |
+| Is this a real English word? (LexTALE) | `lextale` | 0–1 |
+
+The first two are self-ratings. Rowena’s LexTALE example measures vocabulary performance.
+
+> Which would you use to recruit participants for the typing task?
+
+## Two measures of English proficiency
+
+Which of these applicants would you recruit?
 
 | Applicant | English reading self-rating | Vocabulary task |
 | --- | ---: | ---: |
 | A | 10 | 62.5% |
 | B | 8 | 75% |
 
-Which applicant would you choose using each column? What would you still want to know about their writing?
+Would the two measures lead to the same choice? What do we still need to know about their writing?
 
 ## Open the workshop project
 
@@ -74,9 +103,10 @@ list.files("data", pattern = "[.]csv$")
 | File | Unit |
 | --- | --- |
 | bilingual.csv | One respondent in the recruitment example |
+| age_counts.csv | One age band in the same pool |
 | exposure.csv | One participant in the exposure example |
 
-The full download also has Thursday’s and Friday’s trial files. Keep the samples separate.
+Keep the files separate. The full project also has the trial data.
 
 ## Read the first table
 
@@ -97,7 +127,7 @@ glimpse(people)
 - Is LexTALE on a 0 to 1 or a 0 to 100 scale?
 - Should we calculate the mean of a participant code?
 
-## Count people and rows
+## Are there really 45 applicants?
 
 ```{r ids}
 summarise(people,
@@ -107,16 +137,17 @@ summarise(people,
 
 A matching count is useful here. Tomorrow each person will appear on several rows.
 
-## Keep the columns for one question
+## Which skills did applicants rate?
 
 ```{r select}
-ratings <- select(people, participant, reading_rating)
+ratings <- select(people, participant, reading_rating,
+                  writing_rating)
 head(ratings, 3)
 ```
 
-What does `ratings` leave out? Check that `people` still has all three variables.
+Which score did we leave out? Check that `people` still contains all four columns.
 
-## Count each response
+## Who would pass a reading screen?
 
 ```{r count}
 count(people, reading_rating)
@@ -155,25 +186,6 @@ head(flagged, 4)
 ```
 
 A logical column lets us inspect both included and excluded respondents.
-
-## Optional | Recognising the pipe in the reading
-
-We can inspect each step in our script.
-
-```{r steps, eval=FALSE}
-rated_high <- filter(people, reading_rating >= 9)
-count(rated_high, reading_rating)
-```
-
-The textbook writes the same calculation with a pipe.
-
-```{r pipe, eval=FALSE}
-people |>
-  filter(reading_rating >= 9) |>
-  count(reading_rating)
-```
-
-The pipe passes the filtered rows to `count()`. Both versions give the same counts.
 
 ## How is LexTALE measured?
 
@@ -225,66 +237,91 @@ ggplot(sample_rules, aes(reading_rating, lextale)) +
 
 Where are the people who qualify on the self-rating alone?
 
-## Apply both criteria
+## Check who would be left out
 
 ```{r both}
 included <- filter(sample_rules, high_rating & high_score)
-summarise(included, n_people = n(),
-          mean_score = mean(lextale))
+nrow(included)
 ```
 
-How does this mean depend on the rule we just applied?
+Of 45 applicants, 35 meet the reading rule, 40 meet the vocabulary rule and 30 meet both. These are practice rules.
 
-## Summarise within groups
+> For a writing task, what have we still not checked?
+
+## Which writers would we recruit?
 
 ```{r grouped}
+sample_rules <- mutate(sample_rules,
+                       eligible = high_rating & high_score)
 summarise(sample_rules,
-          respondents = n(),
-          mean_score = mean(lextale),
-          .by = high_rating)
+          people = n(),
+          writing_9_plus = sum(writing_rating >= 9),
+          .by = eligible)
 ```
 
-How many rows do we get? What does a row represent now?
+`sum()` counts the TRUE values here. How many people outside our screen rated their writing at least 9?
 
-## Change one decision | 10 minutes
+## One row per age band
 
-Return to the script. Change the vocabulary threshold to **above 0.80**. Keep the self-rating rule fixed.
-
-1. Rerun the code from `sample_rules` onwards.
-2. Compare the number meeting both rules with your original count.
-3. Explain which question might justify the stricter rule.
-
-Keep the original results for comparison.
-
-## Report the decision
-
-With the original thresholds, 35 met the rating rule, 40 met the vocabulary rule and 30 met both.
-
-> "Of 45 respondents, 30 met both illustrative criteria. We restricted the exercise to respondents rating their reading at least 9 and scoring above 0.70 on LexTALE."
-
-Would this description establish how many respondents are bilingual? What else would you need to know?
-
-## Reading Chinese in characters and Pinyin
-
-In a second study, 75 Chinese–English bilinguals judged whether each item was a real Chinese word. They saw Chinese characters or Pinyin, which uses Latin letters to represent pronunciation.
-
-Tonight we use their language exposure reports.
-
-```{r exposure}
-exposure <- read_csv("data/exposure.csv")
-count(exposure, exposure_dominance)
+```{r age}
+ages <- read_csv("data/age_counts.csv")
+ages
 ```
 
-Can exposure to Chinese tell us how often someone reads Pinyin?
+These are totals for the original pool. Each person contributes to one age band.
+
+> Should we divide each count by the number of rows or the number of people?
+
+## Your turn | Summarise the sample
+
+Use `03-sample.R`. Allow 10 minutes.
+
+1. Calculate the percentage in each age band. Use `sum(respondents)` as the denominator.
+2. Compare the number who rate their writing at least 9 inside and outside the screen.
+3. Return to your vignette. Which variable would you keep for describing the sample?
+
+Bring the two tables up on your screen to compare with a partner.
+
+## What can we tell from our tables?
+
+```{r agesummary}
+mutate(ages, pct = round(100 * respondents /
+                           sum(respondents), 1))
+```
+
+Of the 30 who meet both criteria, 17 rate their writing at least 9. Three of the 15 outside the screen do too.
+
+Can we calculate the age profile of the 30 from these totals?
+
+## Biliteracy and Chinese word recognition
+
+In a second study, 75 Chinese–English bilinguals judged whether each item was a real Chinese word.
+
+- Chinese characters provide familiar written forms.
+- Pinyin uses Latin letters to represent Mandarin pronunciation.
+
+The task is in Chinese throughout. These readers also read English, which shares the Latin alphabet with Pinyin.
+
+## Could reading English matter for Pinyin?
+
+Practice reading English might help readers recognise letter patterns in Pinyin. The same letters can also cue different sounds.
+
+Which experience would each question capture?
+
+- How much of your daily language exposure is English?
+- How often do you read English text?
+- How often do you read whole words in Pinyin?
+
+> Tonight’s file only answers the first question.
 
 ## Homework | One table for Thursday
 
 Work individually in **03-homework.R**.
 
-1. Count the original categories. Use all 75 people as the denominator.
-2. Change the maximum gap for balanced exposure from 10 to 5 percentage points. Cross-tabulate the two classifications.
-3. Keep missing values missing.
+1. Count exposure groups and calculate percentages for all 75 people, including missing classifications.
+2. Narrow the balance rule from 10 to 5 percentage points. Cross-tabulate the rules. Keep missing values missing.
+3. Compare English-dominant readers. How much exposure to Chinese varieties do they report?
 
-> Bring one table and two sentences. What changed? Does English dominance establish monolingualism?
+> Bring your table and one question that would help us test the English reading hypothesis.
 
 [Open the Wednesday session guide](../guides/03-wednesday.html)

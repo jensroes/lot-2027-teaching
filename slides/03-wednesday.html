@@ -3331,31 +3331,92 @@ slides > slide:not(.nobackground)::after { display: none; }
           </hgroup>
   </slide>
 
-<slide class=""><hgroup><h2>From recruitment to a data frame</h2></hgroup><article  id="from-recruitment-to-a-data-frame">
+<slide class=""><hgroup><h2>Who reaches the experiment?</h2></hgroup><article  id="who-reaches-the-experiment">
 
-<p>Think back to Rowena’s discussion of recruitment. Choose one background variable from your vignette.</p>
+<p>Rowena showed how a response can send someone to the next task or end their session. Think back to Tuesday’s vignette.</p>
 
 <ol>
-<li>What would you call its column?</li>
-<li>What values might appear in it?</li>
-<li>Which values, if any, would you use to select respondents?</li>
+<li>Which question would you ask everyone?</li>
+<li>Would you use the answer to describe the sample or to decide who can take part?</li>
 </ol>
+
+<blockquote>
+<p>Let’s check who would be lost before we apply any exclusions.</p>
+</blockquote>
 
 <p><a href='../guides/03-wednesday.html' title=''>Wednesday’s guide</a></p>
 
-</article></slide><slide class=""><hgroup><h2>Bilingualism and biliteracy</h2></hgroup><article  id="bilingualism-and-biliteracy">
+</article></slide><slide class=""><hgroup><h2>What do we need to know about a writer?</h2></hgroup><article  id="what-do-we-need-to-know-about-a-writer">
 
-<p>Someone might speak two languages every day but read and write almost entirely in one. How would you assess their <strong>biliteracy</strong>?</p>
+<p>In the picture naming study, a string of letters briefly appeared over a picture. Adults typed the picture name in English.</p>
 
-<p>In the picture naming study, adults typed the English name of each picture. The researchers measured how long it took to start typing and the pauses between keystrokes.</p>
+<p>Would shared letters change how quickly monolingual and bilingual adults started typing or how long they paused between keystrokes?</p>
 
 <blockquote>
-<p>Which language experiences would matter for this task?</p>
+<p>We have data from 45 bilingual applicants. Would you ask them about reading, writing or both?</p>
 </blockquote>
 
-</article></slide><slide class=""><hgroup><h2>Two measures of language experience</h2></hgroup><article  id="two-measures-of-language-experience">
+</article></slide><slide class=""><hgroup><h2>Choosing a language background questionnaire</h2></hgroup><article  id="choosing-a-language-background-questionnaire">
 
-<p>Imagine two applicants for the typing task.</p>
+<table class = 'rmdtable'>
+<col width="33.333333%" />
+<col width="33.333333%" />
+<col width="33.333333%" />
+<tr class="header">
+<th align="left">What do you need?</th>
+<th align="left">Example question</th>
+<th align="left">Response</th>
+</tr>
+<tr class="odd">
+<td align="left">Exposure (LEAP-Q)</td>
+<td align="left">What share of the language you encounter is English?</td>
+<td align="left">0–100%</td>
+</tr>
+<tr class="even">
+<td align="left">Use by context (LSBQ)</td>
+<td align="left">Which languages do you use with friends?</td>
+<td align="left">Select all that apply</td>
+</tr>
+</table>
+
+<p>We wrote these examples for class. How would you code more than one language?</p>
+
+<p><a href='https://doi.org/10.1044/1092-4388%282007/067%29' title=''>Marian et al. (2007)</a> · <a href='https://doi.org/10.3758/s13428-017-0867-9' title=''>Anderson et al. (2018)</a></p>
+
+</article></slide><slide class=""><hgroup><h2>From a question to a column</h2></hgroup><article  id="from-a-question-to-a-column">
+
+<table class = 'rmdtable'>
+<tr class="header">
+<th align="left">Example item or task</th>
+<th align="left">Column</th>
+<th align="left">Values</th>
+</tr>
+<tr class="odd">
+<td align="left">How well do you read English?</td>
+<td align="left"><code>reading_rating</code></td>
+<td align="left">0–10</td>
+</tr>
+<tr class="even">
+<td align="left">How well do you write English?</td>
+<td align="left"><code>writing_rating</code></td>
+<td align="left">0–10</td>
+</tr>
+<tr class="odd">
+<td align="left">Is this a real English word? (LexTALE)</td>
+<td align="left"><code>lextale</code></td>
+<td align="left">0–1</td>
+</tr>
+</table>
+
+<p>The first two are self-ratings. Rowena’s LexTALE example measures vocabulary performance.</p>
+
+<blockquote>
+<p>Which would you use to recruit participants for the typing task?</p>
+</blockquote>
+
+</article></slide><slide class=""><hgroup><h2>Two measures of English proficiency</h2></hgroup><article  id="two-measures-of-english-proficiency">
+
+<p>Which of these applicants would you recruit?</p>
 
 <table class = 'rmdtable'>
 <tr class="header">
@@ -3375,7 +3436,7 @@ slides > slide:not(.nobackground)::after { display: none; }
 </tr>
 </table>
 
-<p>Which applicant would you choose using each column? What would you still want to know about their writing?</p>
+<p>Would the two measures lead to the same choice? What do we still need to know about their writing?</p>
 
 </article></slide><slide class=""><hgroup><h2>Open the workshop project</h2></hgroup><article  id="open-the-workshop-project">
 
@@ -3403,25 +3464,29 @@ slides > slide:not(.nobackground)::after { display: none; }
 <td align="left">One respondent in the recruitment example</td>
 </tr>
 <tr class="even">
+<td align="left">age_counts.csv</td>
+<td align="left">One age band in the same pool</td>
+</tr>
+<tr class="odd">
 <td align="left">exposure.csv</td>
 <td align="left">One participant in the exposure example</td>
 </tr>
 </table>
 
-<p>The full download also has Thursday’s and Friday’s trial files. Keep the samples separate.</p>
+<p>Keep the files separate. The full project also has the trial data.</p>
 
 </article></slide><slide class=""><hgroup><h2>Read the first table</h2></hgroup><article  id="read-the-first-table">
 
 <pre class = 'prettyprint lang-r'>people &lt;- read_csv(&quot;data/bilingual.csv&quot;)
 head(people, 4)</pre>
 
-<pre ># A tibble: 4 × 3
-  participant reading_rating lextale
-  &lt;chr&gt;                &lt;dbl&gt;   &lt;dbl&gt;
-1 B001                    10   0.625
-2 B002                     9   0.412
-3 B003                     9   0.95 
-4 B004                     8   0.75 </pre>
+<pre ># A tibble: 4 × 4
+  participant reading_rating writing_rating lextale
+  &lt;chr&gt;                &lt;dbl&gt;          &lt;dbl&gt;   &lt;dbl&gt;
+1 B001                    10              8   0.625
+2 B002                     9             10   0.412
+3 B003                     9              8   0.95
+4 B004                     8              6   0.75</pre>
 
 <p>The arrow stores the result under the name <code>people</code>. Look at the values and the column types.</p>
 
@@ -3430,9 +3495,10 @@ head(people, 4)</pre>
 <pre class = 'prettyprint lang-r'>glimpse(people)</pre>
 
 <pre >Rows: 45
-Columns: 3
+Columns: 4
 $ participant    &lt;chr&gt; &quot;B001&quot;, &quot;B002&quot;, &quot;B003&quot;, &quot;B004&quot;, &quot;B005&quot;, &quot;B006&quot;, &quot;B…
 $ reading_rating &lt;dbl&gt; 10, 9, 9, 8, 9, 8, 8, 10, 10, 10, 10, 10, 10, 9, 1…
+$ writing_rating &lt;dbl&gt; 8, 10, 8, 6, 9, 8, 8, 10, 9, 10, 10, 8, 10, 8, 9, …
 $ lextale        &lt;dbl&gt; 0.6250, 0.4125, 0.9500, 0.7500, 0.9750, 0.7125, 0.…</pre>
 
 <ul>
@@ -3441,7 +3507,7 @@ $ lextale        &lt;dbl&gt; 0.6250, 0.4125, 0.9500, 0.7500, 0.9750, 0.7125, 0.�
 <li>Should we calculate the mean of a participant code?</li>
 </ul>
 
-</article></slide><slide class=""><hgroup><h2>Count people and rows</h2></hgroup><article  id="count-people-and-rows">
+</article></slide><slide class=""><hgroup><h2>Are there really 45 applicants?</h2></hgroup><article  id="are-there-really-45-applicants">
 
 <pre class = 'prettyprint lang-r'>summarise(people,
           rows = n(),
@@ -3454,21 +3520,22 @@ $ lextale        &lt;dbl&gt; 0.6250, 0.4125, 0.9500, 0.7500, 0.9750, 0.7125, 0.�
 
 <p>A matching count is useful here. Tomorrow each person will appear on several rows.</p>
 
-</article></slide><slide class=""><hgroup><h2>Keep the columns for one question</h2></hgroup><article  id="keep-the-columns-for-one-question">
+</article></slide><slide class=""><hgroup><h2>Which skills did applicants rate?</h2></hgroup><article  id="which-skills-did-applicants-rate">
 
-<pre class = 'prettyprint lang-r'>ratings &lt;- select(people, participant, reading_rating)
+<pre class = 'prettyprint lang-r'>ratings &lt;- select(people, participant, reading_rating,
+                  writing_rating)
 head(ratings, 3)</pre>
 
-<pre ># A tibble: 3 × 2
-  participant reading_rating
-  &lt;chr&gt;                &lt;dbl&gt;
-1 B001                    10
-2 B002                     9
-3 B003                     9</pre>
+<pre ># A tibble: 3 × 3
+  participant reading_rating writing_rating
+  &lt;chr&gt;                &lt;dbl&gt;          &lt;dbl&gt;
+1 B001                    10              8
+2 B002                     9             10
+3 B003                     9              8</pre>
 
-<p>What does <code>ratings</code> leave out? Check that <code>people</code> still has all three variables.</p>
+<p>Which score did we leave out? Check that <code>people</code> still contains all four columns.</p>
 
-</article></slide><slide class=""><hgroup><h2>Count each response</h2></hgroup><article  id="count-each-response">
+</article></slide><slide class=""><hgroup><h2>Who would pass a reading screen?</h2></hgroup><article  id="who-would-pass-a-reading-screen">
 
 <pre class = 'prettyprint lang-r'>count(people, reading_rating)</pre>
 
@@ -3514,30 +3581,15 @@ nrow(rated_high)</pre>
 <pre class = 'prettyprint lang-r'>flagged &lt;- mutate(people, high_rating = reading_rating &gt;= 9)
 head(flagged, 4)</pre>
 
-<pre ># A tibble: 4 × 4
-  participant reading_rating lextale high_rating
-  &lt;chr&gt;                &lt;dbl&gt;   &lt;dbl&gt; &lt;lgl&gt;      
-1 B001                    10   0.625 TRUE       
-2 B002                     9   0.412 TRUE       
-3 B003                     9   0.95  TRUE       
-4 B004                     8   0.75  FALSE      </pre>
+<pre ># A tibble: 4 × 5
+  participant reading_rating writing_rating lextale high_rating
+  &lt;chr&gt;                &lt;dbl&gt;          &lt;dbl&gt;   &lt;dbl&gt; &lt;lgl&gt;
+1 B001                    10              8   0.625 TRUE
+2 B002                     9             10   0.412 TRUE
+3 B003                     9              8   0.95  TRUE
+4 B004                     8              6   0.75  FALSE</pre>
 
 <p>A logical column lets us inspect both included and excluded respondents.</p>
-
-</article></slide><slide class=""><hgroup><h2>Optional </h2><h3> Recognising the pipe in the reading</h3></hgroup><article  id="optional-recognising-the-pipe-in-the-reading">
-
-<p>We can inspect each step in our script.</p>
-
-<pre class = 'prettyprint lang-r'>rated_high &lt;- filter(people, reading_rating &gt;= 9)
-count(rated_high, reading_rating)</pre>
-
-<p>The textbook writes the same calculation with a pipe.</p>
-
-<pre class = 'prettyprint lang-r'>people |&gt;
-  filter(reading_rating &gt;= 9) |&gt;
-  count(reading_rating)</pre>
-
-<p>The pipe passes the filtered rows to <code>count()</code>. Both versions give the same counts.</p>
 
 </article></slide><slide class=""><hgroup><h2>How is LexTALE measured?</h2></hgroup><article  id="how-is-lextale-measured">
 
@@ -3598,87 +3650,121 @@ count(sample_rules, high_rating, high_score)</pre>
 
 <p>Where are the people who qualify on the self-rating alone?</p>
 
-</article></slide><slide class=""><hgroup><h2>Apply both criteria</h2></hgroup><article  id="apply-both-criteria">
+</article></slide><slide class=""><hgroup><h2>Check who would be left out</h2></hgroup><article  id="check-who-would-be-left-out">
 
 <pre class = 'prettyprint lang-r'>included &lt;- filter(sample_rules, high_rating &amp; high_score)
-summarise(included, n_people = n(),
-          mean_score = mean(lextale))</pre>
+nrow(included)</pre>
 
-<pre ># A tibble: 1 × 2
-  n_people mean_score
-     &lt;int&gt;      &lt;dbl&gt;
-1       30      0.915</pre>
+<pre >[1] 30</pre>
 
-<p>How does this mean depend on the rule we just applied?</p>
-
-</article></slide><slide class=""><hgroup><h2>Summarise within groups</h2></hgroup><article  id="summarise-within-groups">
-
-<pre class = 'prettyprint lang-r'>summarise(sample_rules,
-          respondents = n(),
-          mean_score = mean(lextale),
-          .by = high_rating)</pre>
-
-<pre ># A tibble: 2 × 3
-  high_rating respondents mean_score
-  &lt;lgl&gt;             &lt;int&gt;      &lt;dbl&gt;
-1 TRUE                 35      0.869
-2 FALSE                10      0.841</pre>
-
-<p>How many rows do we get? What does a row represent now?</p>
-
-</article></slide><slide class=""><hgroup><h2>Change one decision </h2><h3> 10 minutes</h3></hgroup><article  id="change-one-decision-10-minutes">
-
-<p>Return to the script. Change the vocabulary threshold to <strong>above 0.80</strong>. Keep the self-rating rule fixed.</p>
-
-<ol>
-<li>Rerun the code from <code>sample_rules</code> onwards.</li>
-<li>Compare the number meeting both rules with your original count.</li>
-<li>Explain which question might justify the stricter rule.</li>
-</ol>
-
-<p>Keep the original results for comparison.</p>
-
-</article></slide><slide class=""><hgroup><h2>Report the decision</h2></hgroup><article  id="report-the-decision">
-
-<p>With the original thresholds, 35 met the rating rule, 40 met the vocabulary rule and 30 met both.</p>
+<p>Of 45 applicants, 35 meet the reading rule, 40 meet the vocabulary rule and 30 meet both. These are practice rules.</p>
 
 <blockquote>
-<p>&ldquo;Of 45 respondents, 30 met both illustrative criteria. We restricted the exercise to respondents rating their reading at least 9 and scoring above 0.70 on LexTALE.&rdquo;</p>
+<p>For a writing task, what have we still not checked?</p>
 </blockquote>
 
-<p>Would this description establish how many respondents are bilingual? What else would you need to know?</p>
+</article></slide><slide class=""><hgroup><h2>Which writers would we recruit?</h2></hgroup><article  id="which-writers-would-we-recruit">
 
-</article></slide><slide class=""><hgroup><h2>Reading Chinese in characters and Pinyin</h2></hgroup><article  id="reading-chinese-in-characters-and-pinyin">
+<pre class = 'prettyprint lang-r'>sample_rules &lt;- mutate(sample_rules,
+                       eligible = high_rating &amp; high_score)
+summarise(sample_rules,
+          people = n(),
+          writing_9_plus = sum(writing_rating &gt;= 9),
+          .by = eligible)</pre>
 
-<p>In a second study, 75 Chinese–English bilinguals judged whether each item was a real Chinese word. They saw Chinese characters or Pinyin, which uses Latin letters to represent pronunciation.</p>
+<pre ># A tibble: 2 × 3
+  eligible people writing_9_plus
+  &lt;lgl&gt;     &lt;int&gt;          &lt;int&gt;
+1 FALSE        15              3
+2 TRUE         30             17</pre>
 
-<p>Tonight we use their language exposure reports.</p>
+<p><code>sum()</code> counts the TRUE values here. How many people outside our screen rated their writing at least 9?</p>
 
-<pre class = 'prettyprint lang-r'>exposure &lt;- read_csv(&quot;data/exposure.csv&quot;)
-count(exposure, exposure_dominance)</pre>
+</article></slide><slide class=""><hgroup><h2>One row per age band</h2></hgroup><article  id="one-row-per-age-band">
 
-<pre ># A tibble: 4 × 2
-  exposure_dominance          n
-  &lt;chr&gt;                   &lt;int&gt;
-1 Chinese-family-dominant    27
-2 English-dominant           30
-3 balanced                   16
-4 &lt;NA&gt;                        2</pre>
+<pre class = 'prettyprint lang-r'>ages &lt;- read_csv(&quot;data/age_counts.csv&quot;)
+ages</pre>
 
-<p>Can exposure to Chinese tell us how often someone reads Pinyin?</p>
+<pre ># A tibble: 3 × 2
+  age_band respondents
+  &lt;chr&gt;          &lt;dbl&gt;
+1 18-24              5
+2 25-34             34
+3 35+                6</pre>
+
+<p>These are totals for the original pool. Each person contributes to one age band.</p>
+
+<blockquote>
+<p>Should we divide each count by the number of rows or the number of people?</p>
+</blockquote>
+
+</article></slide><slide class=""><hgroup><h2>Your turn </h2><h3> Summarise the sample</h3></hgroup><article  id="your-turn-summarise-the-sample">
+
+<p>Use <code>03-sample.R</code>. Allow 10 minutes.</p>
+
+<ol>
+<li>Calculate the percentage in each age band. Use <code>sum(respondents)</code> as the denominator.</li>
+<li>Compare the number who rate their writing at least 9 inside and outside the screen.</li>
+<li>Return to your vignette. Which variable would you keep for describing the sample?</li>
+</ol>
+
+<p>Bring the two tables up on your screen to compare with a partner.</p>
+
+</article></slide><slide class=""><hgroup><h2>What can we tell from our tables?</h2></hgroup><article  id="what-can-we-tell-from-our-tables">
+
+<pre class = 'prettyprint lang-r'>mutate(ages, pct = round(100 * respondents /
+                           sum(respondents), 1))</pre>
+
+<pre ># A tibble: 3 × 3
+  age_band respondents   pct
+  &lt;chr&gt;          &lt;dbl&gt; &lt;dbl&gt;
+1 18-24              5  11.1
+2 25-34             34  75.6
+3 35+                6  13.3</pre>
+
+<p>Of the 30 who meet both criteria, 17 rate their writing at least 9. Three of the 15 outside the screen do too.</p>
+
+<p>Can we calculate the age profile of the 30 from these totals?</p>
+
+</article></slide><slide class=""><hgroup><h2>Biliteracy and Chinese word recognition</h2></hgroup><article  id="biliteracy-and-chinese-word-recognition">
+
+<p>In a second study, 75 Chinese–English bilinguals judged whether each item was a real Chinese word.</p>
+
+<ul>
+<li>Chinese characters provide familiar written forms.</li>
+<li>Pinyin uses Latin letters to represent Mandarin pronunciation.</li>
+</ul>
+
+<p>The task is in Chinese throughout. These readers also read English, which shares the Latin alphabet with Pinyin.</p>
+
+</article></slide><slide class=""><hgroup><h2>Could reading English matter for Pinyin?</h2></hgroup><article  id="could-reading-english-matter-for-pinyin">
+
+<p>Practice reading English might help readers recognise letter patterns in Pinyin. The same letters can also cue different sounds.</p>
+
+<p>Which experience would each question capture?</p>
+
+<ul>
+<li>How much of your daily language exposure is English?</li>
+<li>How often do you read English text?</li>
+<li>How often do you read whole words in Pinyin?</li>
+</ul>
+
+<blockquote>
+<p>Tonight’s file only answers the first question.</p>
+</blockquote>
 
 </article></slide><slide class=""><hgroup><h2>Homework </h2><h3> One table for Thursday</h3></hgroup><article  id="homework-one-table-for-thursday">
 
 <p>Work individually in <strong>03-homework.R</strong>.</p>
 
 <ol>
-<li>Count the original categories. Use all 75 people as the denominator.</li>
-<li>Change the maximum gap for balanced exposure from 10 to 5 percentage points. Cross-tabulate the two classifications.</li>
-<li>Keep missing values missing.</li>
+<li>Count exposure groups and calculate percentages for all 75 people, including missing classifications.</li>
+<li>Narrow the balance rule from 10 to 5 percentage points. Cross-tabulate the rules. Keep missing values missing.</li>
+<li>Compare English-dominant readers. How much exposure to Chinese varieties do they report?</li>
 </ol>
 
 <blockquote>
-<p>Bring one table and two sentences. What changed? Does English dominance establish monolingualism?</p>
+<p>Bring your table and one question that would help us test the English reading hypothesis.</p>
 </blockquote>
 
 <p><a href='../guides/03-wednesday.html' title=''>Open the Wednesday session guide</a></p></article></slide>

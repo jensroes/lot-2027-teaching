@@ -28,28 +28,40 @@ Keep this guide open in your browser. Run one line or a complete block at a time
 
 | Open in RStudio | What you will do |
 | --- | --- |
-| [03-sample.R](../exercises/03-sample.R) | Compare two eligibility rules in the recruitment example. |
+| [03-sample.R](../exercises/03-sample.R) | Compare screening rules, writing ratings and age-band percentages. |
 | [03-homework.R](../exercises/03-homework.R) | Compare two definitions of balanced language exposure. |
 
 <details>
 <summary>R cannot find the data file</summary>
 
-Run `list.files("data")`. Look for `bilingual.csv` and `exposure.csv`. The full project also includes `indonesian.csv` and `tagalog.csv`. If the files are missing, reopen the project file in the folder containing both `data/` and `exercises/`. Run the package and import lines again.
+Run `list.files("data")`. Look for `bilingual.csv`, `age_counts.csv` and `exposure.csv`. The full project also includes `indonesian.csv` and `tagalog.csv`. If the files are missing, reopen the project file in the folder containing both `data/` and `exercises/`. Run the package and import lines again.
 
 </details>
+
+## From a questionnaire to a data frame
+
+Rowena showed how questionnaire responses can determine who reaches the experiment. Take one question from your vignette. Would you use the answer to select people or to describe everyone who took part?
+
+| Research interest | Instrument | Example item for discussion |
+| --- | --- | --- |
+| Language history, exposure and self-rated proficiency | Language Experience and Proficiency Questionnaire (LEAP-Q) [@marian2007] | What percentage of the language you encounter each day is English? |
+| Language use across social settings | Language and Social Background Questionnaire (LSBQ) [@anderson2018] | Which languages do you use with friends? Which at home? |
+
+These are examples we wrote for class. Choose a measure that fits your population. A percentage fits in one numeric column. How would you record several languages in a single setting without forcing someone to choose just one?
 
 ## Inspect the respondents
 
 In the picture naming study, adults typed the English name of a picture while a string of letters briefly appeared over it. The researchers compared monolingual and bilingual adults. When the string and the picture name shared letters, did people start typing sooner or pause less between keystrokes?
 
-Our file covers the bilingual recruitment pool. Think back to Rowena’s vignette. If you wanted to study **biliteracy** (reading and writing in two languages), what would you ask about each language?
+Our file covers the bilingual recruitment pool. Would screening applicants on reading and vocabulary select everyone who rates their English writing highly?
 
 Run the first block of `03-sample.R` through `count(people, reading_rating)`. Each of the 45 rows represents one respondent before final study selection.
 
 | Column | Meaning |
 | --- | --- |
 | `participant` | A code linking responses within this file. |
-| `reading_rating` | Self-rated English reading proficiency. Higher ratings indicate greater perceived proficiency. |
+| `reading_rating` | Self-rated English reading proficiency from 0 to 10. |
+| `writing_rating` | Self-rated English writing proficiency from 0 to 10. |
 | `lextale` | The LexTALE vocabulary score [@lemhofer2012] averages the proportions correct for words and nonwords. A value of 0.70 means 70%. |
 
 Ask which measure best addresses your vignette question. Predict whether the two rules below will select exactly the same people.
@@ -58,7 +70,7 @@ Ask which measure best addresses your vignette question. Predict whether the two
 
 1. Keep the supplied rule for a reading rating of at least 9. Replace the blank in `mutate()` with a test for a LexTALE score **above** 0.70.
 2. Run the whole block starting at `sample_rules <-`. Use the two logical columns to count the combinations. Find the people who meet one rule only.
-3. Run the filter and summary. How many would enter a study requiring both criteria? Change one threshold, rerun the block and describe who is affected.
+3. Run the filter. Then build `writing_table` from all 45 people. How many people in each group rate their English writing at least 9?
 
 <details>
 <summary>Hint and check for the original thresholds</summary>
@@ -69,15 +81,35 @@ Use `lextale > 0.70`. The four possible combinations include one empty cell. By 
 
 These thresholds are examples for this exercise. What would you need to justify using either threshold in your study?
 
+## Summarise the sample | 10 minutes
+
+Open `age_counts.csv` using the last block in `03-sample.R`. Each row gives the number of people in an age band for the same 45 respondents.
+
+1. Replace the blank in `age_table` with the sum of the counts. Check that the percentages total approximately 100.
+2. Compare `age_table` and `writing_table` with a partner. Which table can you break down by eligibility? Why?
+3. Decide which measure from your vignette you would keep as a descriptive variable.
+
+<details>
+<summary>Check the two tables</summary>
+
+Use `sum(respondents)` as the denominator. The three bands contain 5, 34 and 6 people (11.1%, 75.6% and 13.3%). The file contains no ages linked to individuals, so we cannot calculate percentages for the screened group.
+
+Of the 30 people who meet both rules, 17 rate their writing at least 9. Three of the 15 outside the screen give equally high ratings. This is a self-assessment. We have no typing performance scores in this extract.
+
+</details>
+
 ## Homework for Thursday
 
-In a second study, 75 Chinese–English bilinguals decided whether each item was a real Chinese word. Would readers recognise words more easily in familiar Chinese characters or in Pinyin, where Latin letters give clues to pronunciation? Both forms represent Chinese.
+In a second study, 75 Chinese–English bilinguals decided whether each item was a real Chinese word. They saw Chinese characters or Pinyin, which uses Latin letters to represent Mandarin pronunciation.
 
-Open `03-homework.R` and run the import again. The object `people` now describes **this new sample**. The file contains their reported language exposure. What extra question would tell you how often they read each form?
+**Where might biliteracy matter?** Both conditions involve Chinese. Readers also have experience with English print. Familiarity with Latin letters might help them read Pinyin, though a letter can represent different sounds in the two systems. What would you need to measure to test that idea?
+
+Open `03-homework.R`. The object `people` now refers to a new sample. The LEAP-Q data [@marian2007] in this extract describe language exposure. We have no direct measure here of English reading practice or Pinyin performance.
 
 1. Count `exposure_dominance` categories. Calculate percentages using all 75 people. Keep the unclassified records in your table.
 2. The original balanced category allows a gap of at most 10 percentage points between English and Chinese-family exposure. Create a second indicator for a gap of at most 5 points. Keep missing values as `NA`.
-3. Count the original category and your new indicator together. Which participants change classification? Look at the exposure percentages for someone classified as English-dominant.
+3. Count the original category and your new indicator together. Which participants change classification?
+4. Use `filter()` to find English-dominant readers. Use `min()` and `max()` inside `summarise()` to find their range of exposure to Chinese varieties.
 
 <details>
 <summary>Hint for comparing the rules</summary>
@@ -88,7 +120,7 @@ Check that two participants still have missing classifications. Missing exposure
 
 </details>
 
-> Bring one table and two sentences. Explain what changed under the narrower definition and whether English dominance alone would justify calling someone monolingual. Use evidence from the file.
+> Bring your exposure table and one question you would ask to investigate whether English reading experience matters for Pinyin.
 
 [Continue to Thursday](04-thursday.html)
 

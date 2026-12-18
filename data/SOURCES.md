@@ -1,10 +1,12 @@
 # Course data
 
-These are extracts from real studies, prepared for the LOT Winter School on 17 December 2026. The full project contains all four CSV files. Each daily project includes the two files used in that session. Participant and item codes were reassigned for teaching. Keep the files separate and do not attempt to identify participants.
+These are extracts from real studies, prepared for the LOT Winter School. The full project includes all five CSVs. Each daily project includes the data used in that session. Participant and item codes were reassigned for teaching. Keep the files separate and do not attempt to identify participants.
 
 ## Recruitment
 
-`bilingual.csv` contains a reading self-rating and a LexTALE score for each of 45 respondents before final study selection. The study team provided the questionnaire and vocabulary task data for teaching. The score averages accuracy on words and nonwords, giving each type equal weight. The thresholds in the exercise are illustrative.
+`bilingual.csv` contains English reading and writing self-ratings and a LexTALE score for each of 45 respondents before final study selection. The study team provided the questionnaire and vocabulary task data for teaching. The score averages accuracy on words and nonwords, giving each type equal weight. The thresholds in the exercise are illustrative.
+
+`age_counts.csv` summarises the same 45 respondents in three age bands. Each row contains a group total. The file has no participant key and cannot be used to recover the age distribution after screening.
 
 ## Language exposure
 

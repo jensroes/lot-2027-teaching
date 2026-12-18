@@ -36,11 +36,12 @@ Run each exercise from the project root. In guided exercises replace each
 
 ## What does a row represent?
 
-The full project contains four teaching extracts from research studies. Each daily project contains the two files used that day. See [data sources and reuse](data/SOURCES.md).
+The full project contains five CSVs. Each daily project includes only the data used that day. See [data sources and reuse](data/SOURCES.md).
 
 | File in data/ | One row | Variables |
 | --- | --- | --- |
-| bilingual.csv | One respondent in a bilingual recruitment sample | Self-rated English reading proficiency (`reading_rating`, higher means more proficient) and `lextale` (mean of word and nonword accuracy proportions). |
+| bilingual.csv | One respondent in a bilingual recruitment sample | Self-rated English reading and writing proficiency (`reading_rating`, `writing_rating`, both 0–10) and `lextale` (mean of word and nonword accuracy proportions). |
+| age_counts.csv | One age band in the same recruitment pool | Number of respondents per band, with no participant identifiers. |
 | exposure.csv | One participant in a Chinese-English lexical decision study | Percentage exposure to English, Chinese varieties and other languages. `exposure_dominance` describes relative exposure. Two unclassified records have missing percentages. |
 | indonesian.csv | One sentence-picture matching trial with an Indonesian prime in Experiment 3 | Picture direction, correctness and response time in milliseconds. |
 | tagalog.csv | One sentence-picture matching trial with a Tagalog prime in Experiment 1 | The same measures, from a separate experiment. |

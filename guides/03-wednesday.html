@@ -1609,7 +1609,8 @@ pane to inspect it.</p>
 <tbody>
 <tr class="odd">
 <td><a href="../exercises/03-sample.R">03-sample.R</a></td>
-<td>Compare two eligibility rules in the recruitment example.</td>
+<td>Compare screening rules, writing ratings and age-band
+percentages.</td>
 </tr>
 <tr class="even">
 <td><a href="../exercises/03-homework.R">03-homework.R</a></td>
@@ -1622,12 +1623,52 @@ pane to inspect it.</p>
 R cannot find the data file
 </summary>
 <p>Run <code>list.files(&quot;data&quot;)</code>. Look for
-<code>bilingual.csv</code> and <code>exposure.csv</code>. The full
-project also includes <code>indonesian.csv</code> and
-<code>tagalog.csv</code>. If the files are missing, reopen the project
-file in the folder containing both <code>data/</code> and
-<code>exercises/</code>. Run the package and import lines again.</p>
+<code>bilingual.csv</code>, <code>age_counts.csv</code> and
+<code>exposure.csv</code>. The full project also includes
+<code>indonesian.csv</code> and <code>tagalog.csv</code>. If the files
+are missing, reopen the project file in the folder containing both
+<code>data/</code> and <code>exercises/</code>. Run the package and
+import lines again.</p>
 </details>
+</div>
+<div id="from-a-questionnaire-to-a-data-frame" class="section level2">
+<h2>From a questionnaire to a data frame</h2>
+<p>Rowena showed how questionnaire responses can determine who reaches
+the experiment. Take one question from your vignette. Would you use the
+answer to select people or to describe everyone who took part?</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Research interest</th>
+<th>Instrument</th>
+<th>Example item for discussion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Language history, exposure and self-rated proficiency</td>
+<td>Language Experience and Proficiency Questionnaire (LEAP-Q) <span class="citation">(<a href="#ref-marian2007">Marian et al.,
+2007</a>)</span></td>
+<td>What percentage of the language you encounter each day is
+English?</td>
+</tr>
+<tr class="even">
+<td>Language use across social settings</td>
+<td>Language and Social Background Questionnaire (LSBQ) <span class="citation">(<a href="#ref-anderson2018">Anderson et al.,
+2018</a>)</span></td>
+<td>Which languages do you use with friends? Which at home?</td>
+</tr>
+</tbody>
+</table>
+<p>These are examples we wrote for class. Choose a measure that fits
+your population. A percentage fits in one numeric column. How would you
+record several languages in a single setting without forcing someone to
+choose just one?</p>
 </div>
 <div id="inspect-the-respondents" class="section level2">
 <h2>Inspect the respondents</h2>
@@ -1636,10 +1677,9 @@ picture while a string of letters briefly appeared over it. The
 researchers compared monolingual and bilingual adults. When the string
 and the picture name shared letters, did people start typing sooner or
 pause less between keystrokes?</p>
-<p>Our file covers the bilingual recruitment pool. Think back to
-Rowena’s vignette. If you wanted to study <strong>biliteracy</strong>
-(reading and writing in two languages), what would you ask about each
-language?</p>
+<p>Our file covers the bilingual recruitment pool. Would screening
+applicants on reading and vocabulary select everyone who rates their
+English writing highly?</p>
 <p>Run the first block of <code>03-sample.R</code> through
 <code>count(people, reading_rating)</code>. Each of the 45 rows
 represents one respondent before final study selection.</p>
@@ -1661,10 +1701,13 @@ represents one respondent before final study selection.</p>
 </tr>
 <tr class="even">
 <td><code>reading_rating</code></td>
-<td>Self-rated English reading proficiency. Higher ratings indicate
-greater perceived proficiency.</td>
+<td>Self-rated English reading proficiency from 0 to 10.</td>
 </tr>
 <tr class="odd">
+<td><code>writing_rating</code></td>
+<td>Self-rated English writing proficiency from 0 to 10.</td>
+</tr>
+<tr class="even">
 <td><code>lextale</code></td>
 <td>The LexTALE vocabulary score <span class="citation">(<a href="#ref-lemhofer2012">Lemhöfer &amp; Broersma, 2012</a>)</span>
 averages the proportions correct for words and nonwords. A value of 0.70
@@ -1684,9 +1727,9 @@ the blank in <code>mutate()</code> with a test for a LexTALE score
 <li>Run the whole block starting at <code>sample_rules &lt;-</code>. Use
 the two logical columns to count the combinations. Find the people who
 meet one rule only.</li>
-<li>Run the filter and summary. How many would enter a study requiring
-both criteria? Change one threshold, rerun the block and describe who is
-affected.</li>
+<li>Run the filter. Then build <code>writing_table</code> from all 45
+people. How many people in each group rate their English writing at
+least 9?</li>
 </ol>
 <details>
 <summary>
@@ -1700,16 +1743,47 @@ both rules.</p>
 <p>These thresholds are examples for this exercise. What would you need
 to justify using either threshold in your study?</p>
 </div>
+<div id="summarise-the-sample-10-minutes" class="section level2">
+<h2>Summarise the sample | 10 minutes</h2>
+<p>Open <code>age_counts.csv</code> using the last block in
+<code>03-sample.R</code>. Each row gives the number of people in an age
+band for the same 45 respondents.</p>
+<ol style="list-style-type: decimal">
+<li>Replace the blank in <code>age_table</code> with the sum of the
+counts. Check that the percentages total approximately 100.</li>
+<li>Compare <code>age_table</code> and <code>writing_table</code> with a
+partner. Which table can you break down by eligibility? Why?</li>
+<li>Decide which measure from your vignette you would keep as a
+descriptive variable.</li>
+</ol>
+<details>
+<summary>
+Check the two tables
+</summary>
+<p>Use <code>sum(respondents)</code> as the denominator. The three bands
+contain 5, 34 and 6 people (11.1%, 75.6% and 13.3%). The file contains
+no ages linked to individuals, so we cannot calculate percentages for
+the screened group.</p>
+<p>Of the 30 people who meet both rules, 17 rate their writing at least
+9. Three of the 15 outside the screen give equally high ratings. This is
+a self-assessment. We have no typing performance scores in this
+extract.</p>
+</details>
+</div>
 <div id="homework-for-thursday" class="section level2">
 <h2>Homework for Thursday</h2>
 <p>In a second study, 75 Chinese–English bilinguals decided whether each
-item was a real Chinese word. Would readers recognise words more easily
-in familiar Chinese characters or in Pinyin, where Latin letters give
-clues to pronunciation? Both forms represent Chinese.</p>
-<p>Open <code>03-homework.R</code> and run the import again. The object
-<code>people</code> now describes <strong>this new sample</strong>. The
-file contains their reported language exposure. What extra question
-would tell you how often they read each form?</p>
+item was a real Chinese word. They saw Chinese characters or Pinyin,
+which uses Latin letters to represent Mandarin pronunciation.</p>
+<p><strong>Where might biliteracy matter?</strong> Both conditions
+involve Chinese. Readers also have experience with English print.
+Familiarity with Latin letters might help them read Pinyin, though a
+letter can represent different sounds in the two systems. What would you
+need to measure to test that idea?</p>
+<p>Open <code>03-homework.R</code>. The object <code>people</code> now
+refers to a new sample. The LEAP-Q data <span class="citation">(<a href="#ref-marian2007">Marian et al., 2007</a>)</span> in this extract
+describe language exposure. We have no direct measure here of English
+reading practice or Pinyin performance.</p>
 <ol style="list-style-type: decimal">
 <li>Count <code>exposure_dominance</code> categories. Calculate
 percentages using all 75 people. Keep the unclassified records in your
@@ -1719,8 +1793,11 @@ points between English and Chinese-family exposure. Create a second
 indicator for a gap of at most 5 points. Keep missing values as
 <code>NA</code>.</li>
 <li>Count the original category and your new indicator together. Which
-participants change classification? Look at the exposure percentages for
-someone classified as English-dominant.</li>
+participants change classification?</li>
+<li>Use <code>filter()</code> to find English-dominant readers. Use
+<code>min()</code> and <code>max()</code> inside
+<code>summarise()</code> to find their range of exposure to Chinese
+varieties.</li>
 </ol>
 <details>
 <summary>
@@ -1735,20 +1812,31 @@ Missing exposure information cannot tell us whether the person uses one
 or several languages.</p>
 </details>
 <blockquote>
-<p>Bring one table and two sentences. Explain what changed under the
-narrower definition and whether English dominance alone would justify
-calling someone monolingual. Use evidence from the file.</p>
+<p>Bring your exposure table and one question you would ask to
+investigate whether English reading experience matters for Pinyin.</p>
 </blockquote>
 <p><a href="04-thursday.html">Continue to Thursday</a></p>
 </div>
 <div id="references" class="section level2">
 <h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" line-spacing="2">
+<div id="ref-anderson2018" class="csl-entry">
+Anderson, J. A. E., Mak, L., Keyvani Chahi, A., &amp; Bialystok, E.
+(2018). The language and social background questionnaire: Assessing
+degree of bilingualism in a diverse population. <em>Behavior Research
+Methods</em>, <em>50</em>(1), 250–263. <a href="https://doi.org/10.3758/s13428-017-0867-9">https://doi.org/10.3758/s13428-017-0867-9</a>
+</div>
 <div id="ref-lemhofer2012" class="csl-entry">
 Lemhöfer, K., &amp; Broersma, M. (2012). Introducing
 <span>LexTALE</span>: A quick and valid <span class="nocase">Lexical
 Test for Advanced Learners of English</span>. <em>Behavior Research
 Methods</em>, <em>44</em>(2), 325–343. <a href="https://doi.org/10.3758/s13428-011-0146-0">https://doi.org/10.3758/s13428-011-0146-0</a>
+</div>
+<div id="ref-marian2007" class="csl-entry">
+Marian, V., Blumenfeld, H. K., &amp; Kaushanskaya, M. (2007). The <span class="nocase">Language Experience and Proficiency Questionnaire</span>
+(<span>LEAP-Q</span>): Assessing language profiles in bilinguals and
+multilinguals. <em>Journal of Speech, Language, and Hearing
+Research</em>, <em>50</em>(4), 940–967. <a href="https://doi.org/10.1044/1092-4388(2007/067)">https://doi.org/10.1044/1092-4388(2007/067)</a>
 </div>
 <div id="ref-basicbasics" class="csl-entry">
 R-Ladies Sydney. (n.d.). <em><span>RYouWithMe</span>:

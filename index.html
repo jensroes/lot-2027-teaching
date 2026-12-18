@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diversifying psycholinguistics | LOT Winter School 2027</title>
-  <link rel="stylesheet" href="site.css?v=portraits2">
+  <link rel="stylesheet" href="site.css?v=sections3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <aside>
-    <a class="brand" href="#main">LOT<span>Winter School<br>Amsterdam 2027</span></a>
+    <a class="brand" href="#sessions">LOT<span>Winter School<br>Amsterdam 2027</span></a>
     <nav aria-label="Course">
-      <a href="#sessions"><i data-lucide="presentation"></i>Methods sessions</a>
+      <a href="#sessions"><i data-lucide="presentation"></i>Teaching materials</a>
       <a href="#instructors"><i data-lucide="users"></i>Instructors</a>
       <a href="#publications"><i data-lucide="book-open"></i>Key publications</a>
       <div class="subnav">
@@ -22,7 +22,7 @@
     </nav>
     <a class="assignment" href="slides/homework.html"><i data-lucide="notebook-pen"></i>Homework slides</a>
   </aside>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div class="wrap intro">
       <p class="location">LOT Winter School &nbsp; / &nbsp; Amsterdam 2027</p>
       <h1>Diversifying psycholinguistics</h1>
@@ -30,10 +30,10 @@
     </div>
     <section class="wrap" id="sessions">
       <div class="session-heading">
-        <h2>Methods sessions</h2>
+        <h2>Teaching materials</h2>
         <a class="all-days" href="downloads/lot-2027-all.zip" download><i data-lucide="download"></i>Download all three days (ZIP)</a>
       </div>
-      <p class="study-intro">Who should we recruit to study bilingualism and biliteracy? On Wednesday we compare how two studies describe their participants. One explores how people type picture names in English. The other examines how readers recognise Chinese words in characters and Pinyin.</p>
+      <p class="study-intro">Who gets included in a language study? We’ll use R to compare recruitment decisions and plot language exposure for readers of Chinese characters and Pinyin. Then we’ll analyse response times from a sentence–picture matching task.</p>
       <ul class="sessions">
         <li>
           <span>Wednesday</span><strong>Working with demographic data</strong>
@@ -156,18 +156,38 @@
   </main>
   <script src="assets/lucide.v0.468.0.min.js"></script>
   <script>
-    lucide.createIcons({attrs: {"aria-hidden": "true"}});
-    const links = [...document.querySelectorAll('nav a')];
-    const targets = links.map(a => document.querySelector(a.hash));
-    function highlightSection() {
-      const current = targets.filter(el => el.getBoundingClientRect().top <= 100).pop() || targets[0];
-      for (const a of links) {
-        if (a.hash === '#' + current.id) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
+    const sections = Array.from(document.querySelectorAll('main > section'));
+    const links = document.querySelectorAll('nav a');
+    const subnav = document.querySelector('.subnav');
+    const title = document.title;
+    document.querySelector('.skip').addEventListener('click', event => {
+      event.preventDefault();
+      document.getElementById('main').focus();
+    });
+
+    function showPage(event) {
+      const target = document.getElementById(location.hash.slice(1));
+      const page = target?.closest('main > section') || sections[0];
+      for (const section of sections) section.hidden = section !== page;
+      subnav.hidden = page.id !== 'publications';
+      for (const link of links) {
+        if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+        else if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       }
+      document.title = page.querySelector('h2').textContent + ' | ' + title;
+      const heading = target?.matches('h3') ? target : page.querySelector('h2');
+      if (event) {
+        heading.tabIndex = -1;
+        heading.focus({preventScroll: true});
+      }
+      if (heading.matches('h3')) heading.scrollIntoView();
+      else if (target?.id === 'main') target.focus();
+      else window.scrollTo(0, 0);
     }
-    window.addEventListener('scroll', highlightSection, {passive: true});
-    highlightSection();
+    window.addEventListener('hashchange', showPage);
+    showPage();
+    window.lucide?.createIcons({attrs: {"aria-hidden": "true"}});
   </script>
 </body>
 </html>

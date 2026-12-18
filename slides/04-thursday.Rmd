@@ -26,9 +26,9 @@ options(readr.show_col_types = FALSE, width = 75)
 
 ## Compare your exposure tables
 
-Two readers report equal exposure to Chinese. Would you expect them to read Pinyin equally often?
+Two people report the same exposure to English. Would you expect them to read English equally often?
 
-- Compare denominators. Who changed category under the stricter rule?
+- Compare the questions you brought about English reading and Pinyin.
 - Locate the two people with missing exposure values.
 - Return to Rowena's question about recruitment. Who would disappear if complete records were required?
 
@@ -159,7 +159,7 @@ Exposure percentages describe aspects of these participants' experience. The gro
 
 The plot cannot tell us who saw the invitation, who declined or what the distribution looks like in the wider population.
 
-Which additional evidence would help you assess recruitment bias?
+To test whether reading English helps readers recognise Pinyin words, what would you put on each axis instead?
 
 ## Break | 10 minutes
 
