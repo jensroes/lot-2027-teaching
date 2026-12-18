@@ -40,6 +40,10 @@ Run `list.files("data")`. Look for `bilingual.csv` and `exposure.csv`. The full 
 
 ## Inspect the respondents
 
+In the picture naming study, adults typed the English name of a picture while a string of letters briefly appeared over it. The researchers compared monolingual and bilingual adults. When the string and the picture name shared letters, did people start typing sooner or pause less between keystrokes?
+
+Our file covers the bilingual recruitment pool. Think back to Rowena’s vignette. If you wanted to study **biliteracy** (reading and writing in two languages), what would you ask about each language?
+
 Run the first block of `03-sample.R` through `count(people, reading_rating)`. Each of the 45 rows represents one respondent before final study selection.
 
 | Column | Meaning |
@@ -67,7 +71,9 @@ These thresholds are examples for this exercise. What would you need to justify 
 
 ## Homework for Thursday
 
-Open `03-homework.R` and run the import again. The object `people` now describes **a different sample** of 75 participants in a Chinese-English lexical decision task.
+In a second study, 75 Chinese–English bilinguals decided whether each item was a real Chinese word. Would readers recognise words more easily in familiar Chinese characters or in Pinyin, where Latin letters give clues to pronunciation? Both forms represent Chinese.
+
+Open `03-homework.R` and run the import again. The object `people` now describes **this new sample**. The file contains their reported language exposure. What extra question would tell you how often they read each form?
 
 1. Count `exposure_dominance` categories. Calculate percentages using all 75 people. Keep the unclassified records in your table.
 2. The original balanced category allows a gap of at most 10 percentage points between English and Chinese-family exposure. Create a second indicator for a gap of at most 5 points. Keep missing values as `NA`.

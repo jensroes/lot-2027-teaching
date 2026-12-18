@@ -18,6 +18,8 @@ If you already extracted the full project, reopen it and keep your previous work
 
 ## Compare your tables
 
+Imagine two participants in the word recognition study who report the same exposure to Chinese. One reads characters daily and the other mostly reads Pinyin. Could you tell them apart using the exposure percentages?
+
 Compare yesterday's tables with a partner. Which denominator did you use? What happened to the two unclassified participants? Return to Rowena's discussion of recruitment. Who could be excluded if we required a complete language profile?
 
 ## Build a plot in layers

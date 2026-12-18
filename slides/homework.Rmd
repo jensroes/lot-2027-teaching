@@ -28,7 +28,7 @@ Think back to Rowena's discussion of recruitment. Choose one background variable
 
 <p class="question">Who counts as a balanced bilingual?</p>
 
-Use the language exposure data in <code>03-homework.R</code>.
+Use <code>03-homework.R</code> for the exposure data from the Chinese word recognition study.
 
 - Count every participant, including those with missing exposure data.
 - Change the threshold for balanced exposure from 10 to 5 percentage points. Who changes category?

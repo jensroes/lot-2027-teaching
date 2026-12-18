@@ -1,6 +1,6 @@
 # Diversifying psycholinguistics
 
-[Course website](https://jensroes.github.io/lot-2027-teaching/) · [Instructors](index.html#instructors) · [Rowena's publications](index.html#rowena) · [Jens's publications](index.html#jens) · [Joint research](index.html#together)
+[Course website](https://jensroes.github.io/lot-2027-teaching/) · [Instructors](index.html#instructors) · [Joint publications](index.html#together) · [Rowena's publications](index.html#rowena) · [Jens's publications](index.html#jens)
 
 [All three days](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-all.zip) · [Wednesday](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-wednesday.zip) · [Thursday](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-thursday.zip) · [Friday](https://jensroes.github.io/lot-2027-teaching/downloads/lot-2027-friday.zip)
 

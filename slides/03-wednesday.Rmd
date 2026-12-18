@@ -34,24 +34,24 @@ Think back to Rowena's discussion of recruitment. Choose one background variable
 
 [Wednesday's guide](../guides/03-wednesday.html)
 
+## Bilingualism and biliteracy
+
+Someone might speak two languages every day but read and write almost entirely in one. How would you assess their **biliteracy**?
+
+In the picture naming study, adults typed the English name of each picture. The researchers measured how long it took to start typing and the pauses between keystrokes.
+
+> Which language experiences would matter for this task?
+
 ## Two measures of language experience
 
-Suppose we are recruiting for a reading task. Imagine two applicants.
+Imagine two applicants for the typing task.
 
 | Applicant | English reading self-rating | Vocabulary task |
 | --- | ---: | ---: |
 | A | 10 | 62.5% |
 | B | 8 | 75% |
 
-Would you make the same decision using each column? Which measure is closer to what your task requires?
-
-## Why study bilingual experience?
-
-People who use several languages may read most often in one and speak most often in another.
-
-In our recruitment sample we have a self-rating of English reading and responses to a vocabulary task. Both can vary among people recruited for a bilingual study.
-
-> Today we will change a screening rule and see exactly whose data remain.
+Which applicant would you choose using each column? What would you still want to know about their writing?
 
 ## Open the workshop project
 
@@ -264,16 +264,18 @@ With the original thresholds, 35 met the rating rule, 40 met the vocabulary rule
 
 Would this description establish how many respondents are bilingual? What else would you need to know?
 
-## A different sample for tonight
+## Reading Chinese in characters and Pinyin
 
-The Chinese-English lexical decision study included 75 participants. The file describes percentage exposure to English, Chinese varieties and other languages.
+In a second study, 75 Chinese–English bilinguals judged whether each item was a real Chinese word. They saw Chinese characters or Pinyin, which uses Latin letters to represent pronunciation.
+
+Tonight we use their language exposure reports.
 
 ```{r exposure}
 exposure <- read_csv("data/exposure.csv")
 count(exposure, exposure_dominance)
 ```
 
-How will you keep incomplete records visible?
+Can exposure to Chinese tell us how often someone reads Pinyin?
 
 ## Homework | One table for Thursday
 

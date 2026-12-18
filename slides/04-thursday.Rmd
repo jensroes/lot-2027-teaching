@@ -26,9 +26,9 @@ options(readr.show_col_types = FALSE, width = 75)
 
 ## Compare your exposure tables
 
-Which people changed category when you tightened the balance rule?
+Two readers report equal exposure to Chinese. Would you expect them to read Pinyin equally often?
 
-- Explain your denominator to a partner.
+- Compare denominators. Who changed category under the stricter rule?
 - Locate the two people with missing exposure values.
 - Return to Rowena's question about recruitment. Who would disappear if complete records were required?
 

@@ -136,3 +136,4 @@ article > p, .bio-links { grid-column: 1 / -1; }
   nav, .bio-links { gap: 8px; }
   nav a { padding: 5px; }
 }
+.study-intro { margin-bottom: 18px; }
