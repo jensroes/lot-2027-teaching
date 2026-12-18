@@ -57,6 +57,7 @@ li { display: grid; align-items: baseline; gap: 20px; border-top: 1px solid var(
 .all-days:hover { background: var(--berry); }
 .sessions li { grid-template-columns: 104px minmax(0, 1fr) auto auto auto; align-items: center; padding: 16px 0; }
 .sessions strong { font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.sessions small { grid-column: 3 / -1; color: var(--muted); font-size: 15px; }
 .sessions .dashboard a { grid-column: 3 / -1; justify-self: start; }
 .sessions li:last-child { border-bottom: 1px solid var(--line); }
 .sessions a, .bio-links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
