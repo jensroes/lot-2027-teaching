@@ -1,5 +1,6 @@
 ---
-title: "Wednesday | Who meets the eligibility criteria?"
+title: "Working with demographic data in diverse populations: Data wrangling in R/RStudio"
+subtitle: "Wednesday | Session guide"
 author: "Rowena Garcia and Jens Roeser"
 bibliography: references.bib
 csl: apa.csl
@@ -48,6 +49,8 @@ Rowena showed how questionnaire responses can determine who reaches the experime
 | Language use across social settings | Language and Social Background Questionnaire (LSBQ) [@anderson2018] | Which languages do you use with friends? Which at home? |
 
 These are examples we wrote for class. Choose a measure that fits your population. A percentage fits in one numeric column. How would you record several languages in a single setting without forcing someone to choose just one?
+
+**Optional Gorilla demo.** Open the [lab’s Gorilla materials](https://app.gorilla.sc/openmaterials/1371509) and choose **Preview** beside **3.1 LEAP-Q**. Pick one item. What column name and values would you expect in the exported data?
 
 ## Inspect the respondents
 

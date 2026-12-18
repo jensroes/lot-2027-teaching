@@ -13,19 +13,13 @@ Open the HTML decks in [`slides/`](slides/) in a browser. Use Previous and Next 
 The title photograph is [Amsterdam-Schnee](https://commons.wikimedia.org/wiki/File:Amsterdam-Schnee.jpg) by Matthias v.d. Elbe, 4 December 2010, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The slides display a cropped view of the Wikimedia Commons preview.
 The methods practicals run from Wednesday to Friday. See [Working in RStudio](#working-in-rstudio) for pre-course setup.
 
-| Day | Session slides | Editable source |
+| Day | Session | Materials |
 | --- | --- | --- |
-| Wednesday | [Data wrangling](slides/03-wednesday.html) | [03-wednesday.Rmd](slides/03-wednesday.Rmd) |
-| Thursday | [Visualisation](slides/04-thursday.html) | [04-thursday.Rmd](slides/04-thursday.Rmd) |
-| Friday | [Mixed effects](slides/05-friday.html) | [05-friday.Rmd](slides/05-friday.Rmd) |
+| Wednesday | Working with demographic data in diverse populations: Data wrangling in R/RStudio | [Slides](slides/03-wednesday.html) · [Rmd](slides/03-wednesday.Rmd) · [Guide](guides/03-wednesday.html) · [Homework](slides/homework.html#3) |
+| Thursday | Detecting bias and understanding behavioral data from understudied populations: Data visualization in R/RStudio | [Slides](slides/04-thursday.html) · [Rmd](slides/04-thursday.Rmd) · [Guide](guides/04-thursday.html) · [Homework](slides/homework.html#5) |
+| Friday | Understanding behavioral data from understudied populations: Introduction to modeling data in R/RStudio | [Slides](slides/05-friday.html) · [Rmd](slides/05-friday.Rmd) · [Guide](guides/05-friday.html) · [Optional practice](slides/homework.html#7) |
 
 Each deck ends with the assignment or optional practice. The [short homework and handover deck](slides/homework.html) is also available separately.
-
-| Day | Session guide | Homework slide |
-| --- | --- | --- |
-| Wednesday | [Eligibility and data wrangling](guides/03-wednesday.html) | [Exposure table](slides/homework.html#3) |
-| Thursday | [Visualising individual differences](guides/04-thursday.html) | [Two plots](slides/homework.html#5) |
-| Friday | [Modelling repeated responses](guides/05-friday.html) | [Optional independent exercise](slides/homework.html#7) |
 
 ## Working in RStudio
 

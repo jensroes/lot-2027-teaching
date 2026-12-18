@@ -12,7 +12,7 @@ slides > slide.title-slide {
   line-height: 1.2;
   letter-spacing: 0;
 }
-.title-slide hgroup h1 { font-size: 49px; }
+.title-slide hgroup h1 { font-size: 44px; text-wrap: balance; }
 .title-slide hgroup h2 { font-size: 29px; margin-top: 9px; }
 .title-slide hgroup p { font-size: 22px; margin-top: 24px; }
 .title-slide .photo-credit {

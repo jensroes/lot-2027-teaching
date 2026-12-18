@@ -1,6 +1,6 @@
 ---
-title: "Modelling repeated responses"
-subtitle: "Friday | From picture judgements to mixed effects"
+title: "Understanding behavioral data from understudied populations: Introduction to modeling data in R/RStudio"
+subtitle: "Friday"
 author: "Jens Roeser and Rowena Garcia"
 date: "LOT Winter School 2027, Amsterdam"
 output:

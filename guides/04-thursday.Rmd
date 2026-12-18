@@ -1,5 +1,6 @@
 ---
-title: "Thursday | What do the averages conceal?"
+title: "Detecting bias and understanding behavioral data from understudied populations: Data visualization in R/RStudio"
+subtitle: "Thursday | Session guide"
 author: "Jens Roeser and Rowena Garcia"
 bibliography: references.bib
 csl: apa.csl

@@ -1,5 +1,6 @@
 ---
-title: "Friday | Modelling repeated responses"
+title: "Understanding behavioral data from understudied populations: Introduction to modeling data in R/RStudio"
+subtitle: "Friday | Session guide"
 author: "Jens Roeser and Rowena Garcia"
 bibliography: references.bib
 csl: apa.csl

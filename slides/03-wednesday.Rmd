@@ -1,6 +1,6 @@
 ---
-title: "Who meets our eligibility criteria?"
-subtitle: "Wednesday | Working with demographic data"
+title: "Working with demographic data in diverse populations: Data wrangling in R/RStudio"
+subtitle: "Wednesday"
 author: "Jens Roeser and Rowena Garcia"
 date: "LOT Winter School 2027, Amsterdam"
 output:
@@ -55,7 +55,9 @@ Would shared letters change how quickly monolingual and bilingual adults started
 | Exposure (LEAP-Q) | What share of the language you encounter is English? | 0–100% |
 | Use by context (LSBQ) | Which languages do you use with friends? | Select all that apply |
 
-We wrote these examples for class. How would you code more than one language?
+These are classroom examples. How would you code a multilingual response?
+
+[Optional Gorilla demo](https://app.gorilla.sc/openmaterials/1371509) · **3.1 LEAP-Q** · Preview
 
 [Marian et al. (2007)](https://doi.org/10.1044/1092-4388%282007/067%29) · [Anderson et al. (2018)](https://doi.org/10.3758/s13428-017-0867-9)
 

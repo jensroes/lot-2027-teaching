@@ -1,6 +1,6 @@
 ---
-title: "What do the averages conceal?"
-subtitle: "Thursday | Visualising exposure and response times"
+title: "Detecting bias and understanding behavioral data from understudied populations: Data visualization in R/RStudio"
+subtitle: "Thursday"
 author: "Jens Roeser and Rowena Garcia"
 date: "LOT Winter School 2027, Amsterdam"
 output:
