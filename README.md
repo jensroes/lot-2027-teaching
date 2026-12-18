@@ -11,7 +11,7 @@ Extract the entire ZIP. On Windows, right-click and choose **Extract All**. On a
 Open the HTML decks in [`slides/`](slides/) in a browser. Use Previous and Next at the bottom of the screen or the left and right arrow keys. Each R Markdown source knits independently with the shared `presentation.css` and `slide-navigation.html` files.
 
 The title photograph is [Amsterdam-Schnee](https://commons.wikimedia.org/wiki/File:Amsterdam-Schnee.jpg) by Matthias v.d. Elbe, 4 December 2010, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The slides display a cropped view of the Wikimedia Commons preview.
-The methods practicals run from Wednesday to Friday. See [Working in RStudio](#working-in-rstudio) for pre-course setup.
+Tuesday’s [Non-WEIRD Web dashboard](https://jensroes.github.io/Non-WEIRD-WEB/) explores who can take part online. The R practicals run from Wednesday to Friday. See [Working in RStudio](#working-in-rstudio) for pre-course setup.
 
 | Day | Session | Materials |
 | --- | --- | --- |
